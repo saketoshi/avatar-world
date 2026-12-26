@@ -92,7 +92,7 @@ Worldは、相手がどの実験群かも、どんな性格かも知らない。
 - 行動には`action_id`を付ける。同じIDの再送には前と同じ結果を返し、二度実行しない。
 - 規則に合わない行動は状態を変えず、`action_rejected`として残す。3回続いたら、その枠を`invalid`で閉じる。
 - 返答がないときは`no_response`で閉じる。
-- Runtimeが予算や権限を理由に選択を止めたときは、その知らせを受けて`action_rejected`（理由は`denied`）を残し、枠を`denied`で閉じる。上の3回には数えず、`no_op`とも分ける。
+- Runtimeが予算や権限を理由に選択を止めたときは、Worldには枠と個体の番号と`denied`だけが届く。選んだ内容と理由は届かない。Worldは枠を`denied`で閉じ、`no_op`や`no_response`とは分ける。同じ知らせが再び届いても、二度は閉じない。
 - **失敗を`no_op`に数えない。** 数えると、壊れた返答が「控えめな性格」に見えてしまう。
 
 ## 6. 出来事の記録
@@ -161,7 +161,7 @@ LLMの呼び出しは、1体1日あたり最大で168回になる（8枠 ×（�
 | `completed`、`time_up`、`game_over`、`no_op` | `done` |
 | `left` | `left` |
 | `limit` | `cancelled` |
-| `denied` | `denied` |
+| `denied` | Worldは作らない。何が選ばれたかを知るRuntimeが`denied`の`outcome`を作る |
 | 活動を始めたあとの`invalid`、`no_response` | `failed` |
 | 選ぶ前の`invalid`、`no_response` | `outcome`を作らない。Runtimeが実験の記録に失敗として残す |
 
@@ -175,7 +175,7 @@ LLMの呼び出しは、1体1日あたり最大で168回になる（8枠 ×（�
 
 ### Runtime
 
-受け取るのは行動と、実行の開始、停止、分岐の指示。返すのは出来事の列。停止は、どの行動の合間でもできる。
+受け取るのは行動と、実行の開始、停止、分岐の指示。返すのは出来事の列。停止は、どの行動の合間でもできる。停止中は模擬の時計が進まず、開いている枠は開いたまま待つ。待った時間を無応答とはみなさない。
 
 Runtimeは、落ちたあとに同じ`action_id`で再送したり、停止のあとに送信済みの`action_id`の中止だけを送ったりする（[Runtimeの設計](https://github.com/saketoshi/avatar-runtime/pull/1)）。Worldは次のように扱う。
 
