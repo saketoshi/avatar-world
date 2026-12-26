@@ -149,7 +149,7 @@ LLMの呼び出しは、1体1日あたり最大で168回になる（8枠 ×（�
 
 ### Protocol
 
-[結果の記録の案](https://github.com/saketoshi/avatar-protocol/pull/1)は`slot_closed`から作れる。`outcome`は、`completed`、`time_up`、`game_over`を`completed`に、`left`を`left`に、`invalid`、`no_response`、`limit`を`failed`に写す。`no_op`では記録を出さない。時刻は`time.clock`を`simulated`とし、模擬の時刻を入れる。`receiptId`は`run_id`と`seq`の組から作り、再実行では同じ値、別の実行や分岐では違う値にする。どちらもProtocol側の案（`96b11f6`）に反映済み。
+[結果の記録の案](https://github.com/saketoshi/avatar-protocol/pull/1)は`slot_closed`から作れる。`outcome`は、`completed`、`time_up`、`game_over`を`completed`に、`left`を`left`に、`invalid`、`no_response`、`limit`を`failed`に写す。`no_op`では記録を出さない。時刻は`time.clock`を`simulated`とし、Genomeと同じく世界の開始からの秒数を入れる。`receiptId`は`run_id`と`seq`の組から作り、再実行では同じ値、別の実行や分岐では違う値にする。どちらもProtocol側の案（`61e5bef`）に反映済み。
 
 ### Runtime
 
