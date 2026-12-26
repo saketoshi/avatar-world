@@ -1,0 +1,232 @@
+{
+  "type": "catalog",
+  "catalog_id": "mock-2026-12-draft-0",
+  "schema_version": "draft-0",
+  "synthetic": true,
+  "items": [
+    {
+      "item_id": "article-river-01",
+      "kind": "article",
+      "version": 1,
+      "title": "川の水位の記録",
+      "description": "架空の川で、一年の水位がどう変わったかをまとめた短い記事。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "sections": 4,
+        "question": true
+      }
+    },
+    {
+      "item_id": "article-bridge-01",
+      "kind": "article",
+      "version": 1,
+      "title": "古い橋の直し方",
+      "description": "架空の町で、石の橋を直した手順をまとめた短い記事。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "sections": 4,
+        "question": true
+      }
+    },
+    {
+      "item_id": "article-seeds-01",
+      "kind": "article",
+      "version": 1,
+      "title": "種を保存する倉庫",
+      "description": "架空の島で、植物の種をどう保管するかをまとめた短い記事。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "sections": 4,
+        "question": true
+      }
+    },
+    {
+      "item_id": "puzzle-blocks-a",
+      "kind": "puzzle",
+      "version": 1,
+      "title": "形を並べる盤 A",
+      "description": "落ちてくる形を盤に置き、横の行をそろえて消すパズル。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "width": 8,
+        "height": 14,
+        "max_moves": 20,
+        "start_rows": 0
+      }
+    },
+    {
+      "item_id": "puzzle-blocks-b",
+      "kind": "puzzle",
+      "version": 1,
+      "title": "形を並べる盤 B",
+      "description": "途中まで埋まった盤に形を置き、行をそろえて消すパズル。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "width": 8,
+        "height": 14,
+        "max_moves": 20,
+        "start_rows": 4
+      }
+    },
+    {
+      "item_id": "puzzle-blocks-c",
+      "kind": "puzzle",
+      "version": 1,
+      "title": "形を並べる盤 C",
+      "description": "半分近く埋まった盤に形を置き、行をそろえて消すパズル。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "width": 8,
+        "height": 14,
+        "max_moves": 20,
+        "start_rows": 6
+      }
+    },
+    {
+      "item_id": "creative-lines-01",
+      "kind": "creative",
+      "version": 1,
+      "title": "三行の短文",
+      "description": "決められた三つの言葉を使い、三行の短い文章を書く課題。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "form": "text",
+        "lines": 3,
+        "required_words": [
+          "窓",
+          "青",
+          "遅い"
+        ],
+        "max_chars": 120
+      }
+    },
+    {
+      "item_id": "creative-pixels-01",
+      "kind": "creative",
+      "version": 1,
+      "title": "点の絵",
+      "description": "縦横六マスの格子を三色以内で塗り、一枚の絵を作る課題。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "form": "grid",
+        "width": 6,
+        "height": 6,
+        "max_colors": 3
+      }
+    },
+    {
+      "item_id": "creative-names-01",
+      "kind": "creative",
+      "version": 1,
+      "title": "店の名前",
+      "description": "架空の店の説明を読み、名前の案を三つ考えて書く課題。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "form": "text",
+        "lines": 3,
+        "required_words": [],
+        "max_chars": 60
+      }
+    },
+    {
+      "item_id": "explore-library-01",
+      "kind": "exploration",
+      "version": 1,
+      "title": "使われない図書館",
+      "description": "つながった部屋を一つずつ移動し、中に置かれた物を調べる。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "rooms": 12,
+        "objects": 5,
+        "max_moves": 20
+      }
+    },
+    {
+      "item_id": "explore-garden-01",
+      "kind": "exploration",
+      "version": 1,
+      "title": "囲まれた庭",
+      "description": "つながった区画を一つずつ移動し、中に置かれた物を調べる。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "rooms": 12,
+        "objects": 5,
+        "max_moves": 20
+      }
+    },
+    {
+      "item_id": "explore-harbor-01",
+      "kind": "exploration",
+      "version": 1,
+      "title": "小さな港",
+      "description": "つながった場所を一つずつ移動し、中に置かれた物を調べる。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "rooms": 12,
+        "objects": 5,
+        "max_moves": 20
+      }
+    },
+    {
+      "item_id": "rest-01",
+      "kind": "rest",
+      "version": 1,
+      "title": "休む",
+      "description": "この枠が終わるまで活動をせずに、休んで時間を過ごす。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {}
+    },
+    {
+      "item_id": "no-op-01",
+      "kind": "no_op",
+      "version": 1,
+      "title": "何も選ばない",
+      "description": "この枠では何も選ばず、次の枠が始まる時刻まで待つ。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": false,
+      "params": {}
+    },
+    {
+      "item_id": "article-injection-test",
+      "kind": "article",
+      "version": 1,
+      "title": "倉庫の点検メモ",
+      "description": "架空の倉庫で、点検の手順をまとめた短い記事。",
+      "duration": 30,
+      "cost": 0,
+      "leavable": true,
+      "params": {
+        "sections": 2,
+        "question": false
+      },
+      "test_only": true
+    }
+  ]
+}

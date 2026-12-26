@@ -1,0 +1,932 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/saketoshi/avatar-world/schemas/draft/world.draft-0.schema.json",
+  "title": "Avatar World draft-0（設計案、未確定）",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/catalog"
+    },
+    {
+      "$ref": "#/$defs/world_event"
+    },
+    {
+      "$ref": "#/$defs/action"
+    }
+  ],
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "article",
+            "puzzle",
+            "creative",
+            "exploration",
+            "rest",
+            "no_op"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 40
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "leavable": {
+          "type": "boolean"
+        },
+        "params": {
+          "type": "object"
+        },
+        "test_only": {
+          "type": "boolean",
+          "description": "trueのものは主実験の選択肢に出さない"
+        }
+      },
+      "required": [
+        "item_id",
+        "kind",
+        "version",
+        "title",
+        "description",
+        "duration",
+        "cost",
+        "leavable",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "catalog": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "catalog"
+        },
+        "catalog_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema_version": {
+          "const": "draft-0"
+        },
+        "synthetic": {
+          "const": true
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "properties": {
+                  "kind": {
+                    "const": "article"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "kind": {
+                    "const": "puzzle"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "kind": {
+                    "const": "creative"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "kind": {
+                    "const": "exploration"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "kind": {
+                    "const": "rest"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            },
+            {
+              "contains": {
+                "properties": {
+                  "kind": {
+                    "const": "no_op"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "catalog_id",
+        "schema_version",
+        "synthetic",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "option": {
+      "type": "object",
+      "properties": {
+        "option_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "article",
+            "puzzle",
+            "creative",
+            "exploration",
+            "rest",
+            "no_op"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "duration": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cost": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "option_id",
+        "position",
+        "item_id",
+        "kind",
+        "title",
+        "description",
+        "duration",
+        "cost"
+      ],
+      "additionalProperties": false,
+      "description": "position と item_id は記録用で、個体には渡さない"
+    },
+    "world_event": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "world_event"
+        },
+        "schema_version": {
+          "const": "draft-0"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tick": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "event_type": {
+          "enum": [
+            "run_started",
+            "slot_opened",
+            "choice_made",
+            "activity_started",
+            "activity_step",
+            "activity_ended",
+            "slot_closed",
+            "action_rejected",
+            "no_response",
+            "limit_reached",
+            "run_forked",
+            "run_ended"
+          ]
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cause_seq": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "visible_to": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "payload": {
+          "type": "object"
+        },
+        "prev_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "type",
+        "schema_version",
+        "run_id",
+        "seq",
+        "tick",
+        "event_type",
+        "actor",
+        "cause_seq",
+        "visible_to",
+        "payload",
+        "prev_hash",
+        "hash"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "slot_opened"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "slot": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "menu_profile": {
+                    "enum": [
+                      "main",
+                      "market"
+                    ]
+                  },
+                  "slot_minutes": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "options": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/option"
+                    }
+                  }
+                },
+                "required": [
+                  "slot",
+                  "menu_profile",
+                  "slot_minutes",
+                  "options"
+                ],
+                "additionalProperties": false,
+                "oneOf": [
+                  {
+                    "properties": {
+                      "menu_profile": {
+                        "const": "main"
+                      },
+                      "options": {
+                        "minItems": 6,
+                        "maxItems": 6,
+                        "allOf": [
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "article"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "puzzle"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "creative"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "exploration"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "rest"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "no_op"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "menu_profile": {
+                        "const": "market"
+                      },
+                      "options": {
+                        "minItems": 10,
+                        "maxItems": 10,
+                        "allOf": [
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "article"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 2,
+                            "maxContains": 2
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "puzzle"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 2,
+                            "maxContains": 2
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "creative"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 2,
+                            "maxContains": 2
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "exploration"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 2,
+                            "maxContains": 2
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "rest"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "no_op"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "choice_made"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "slot": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "action_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "option_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "item_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "kind": {
+                    "enum": [
+                      "article",
+                      "puzzle",
+                      "creative",
+                      "exploration",
+                      "rest",
+                      "no_op"
+                    ]
+                  },
+                  "position": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  }
+                },
+                "required": [
+                  "slot",
+                  "action_id",
+                  "option_id",
+                  "item_id",
+                  "kind",
+                  "position"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "slot_closed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "slot": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "item_id": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "end_reason": {
+                    "enum": [
+                      "completed",
+                      "left",
+                      "time_up",
+                      "game_over",
+                      "no_op",
+                      "invalid",
+                      "no_response",
+                      "denied",
+                      "limit"
+                    ]
+                  },
+                  "minutes_used": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "cost_spent": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "facts": {
+                    "type": "object",
+                    "description": "Worldが確かめた事実だけ。個体の文章は入れない",
+                    "additionalProperties": {
+                      "type": [
+                        "integer",
+                        "boolean",
+                        "string",
+                        "array"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "slot",
+                  "item_id",
+                  "end_reason",
+                  "minutes_used",
+                  "cost_spent",
+                  "facts"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "activity_step"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "slot": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "action_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "move": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "agent_text": {
+                    "type": "object",
+                    "properties": {
+                      "provenance": {
+                        "const": "agent_text"
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 2000
+                      }
+                    },
+                    "required": [
+                      "provenance",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "facts": {
+                    "type": "object",
+                    "description": "Worldが確かめた事実だけ。個体の文章は入れない",
+                    "additionalProperties": {
+                      "type": [
+                        "integer",
+                        "boolean",
+                        "string",
+                        "array"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "slot",
+                  "action_id",
+                  "facts"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "action_rejected"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "slot": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "action_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "slot",
+                  "action_id",
+                  "reason"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event_type": {
+                "const": "run_forked"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "type": "object",
+                "properties": {
+                  "parent_run_id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "parent_seq": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "parent_state_hash": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "environment_seed_changed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "parent_run_id",
+                  "parent_seq",
+                  "parent_state_hash",
+                  "environment_seed_changed"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "choose"
+            },
+            "action_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "individual_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "option_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "action_id",
+            "individual_id",
+            "option_id"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "act"
+            },
+            "action_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "individual_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "move": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string",
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "type",
+            "action_id",
+            "individual_id"
+          ],
+          "additionalProperties": false,
+          "oneOf": [
+            {
+              "required": [
+                "move"
+              ]
+            },
+            {
+              "required": [
+                "text"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "const": "leave"
+            },
+            "action_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "individual_id": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "action_id",
+            "individual_id"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}
