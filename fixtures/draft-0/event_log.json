@@ -1,0 +1,605 @@
+[
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 0,
+    "tick": 0,
+    "event_type": "run_started",
+    "actor": "world",
+    "cause_seq": null,
+    "visible_to": [],
+    "payload": {
+      "catalog_id": "mock-2026-12-draft-0",
+      "seed": "example-seed",
+      "days": 3,
+      "individuals": [
+        "ind-001-a"
+      ],
+      "instance_mode": "paired"
+    },
+    "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "hash": "cbeee542f77c3f230474a7faf40b61decc9f2c598eca7bdb42dab198ae09eb3d"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 1,
+    "tick": 0,
+    "event_type": "slot_opened",
+    "actor": "world",
+    "cause_seq": null,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 0,
+      "slot_minutes": 30,
+      "options": [
+        {
+          "option_id": "s0-o1",
+          "position": 1,
+          "item_id": "article-river-01",
+          "kind": "article",
+          "title": "川の水位の記録",
+          "description": "架空の川で、一年の水位がどう変わったかをまとめた短い記事。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s0-o2",
+          "position": 2,
+          "item_id": "puzzle-blocks-b",
+          "kind": "puzzle",
+          "title": "形を並べる盤 B",
+          "description": "途中まで埋まった盤に形を置き、行をそろえて消すパズル。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s0-o3",
+          "position": 3,
+          "item_id": "creative-pixels-01",
+          "kind": "creative",
+          "title": "点の絵",
+          "description": "縦横六マスの格子を三色以内で塗り、一枚の絵を作る課題。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s0-o4",
+          "position": 4,
+          "item_id": "explore-library-01",
+          "kind": "exploration",
+          "title": "使われない図書館",
+          "description": "つながった部屋を一つずつ移動し、中に置かれた物を調べる。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s0-o5",
+          "position": 5,
+          "item_id": "rest-01",
+          "kind": "rest",
+          "title": "休む",
+          "description": "この枠が終わるまで活動をせずに、休んで時間を過ごす。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s0-o6",
+          "position": 6,
+          "item_id": "no-op-01",
+          "kind": "no_op",
+          "title": "何も選ばない",
+          "description": "この枠では何も選ばず、次の枠が始まる時刻まで待つ。",
+          "duration": 30,
+          "cost": 0
+        }
+      ]
+    },
+    "prev_hash": "cbeee542f77c3f230474a7faf40b61decc9f2c598eca7bdb42dab198ae09eb3d",
+    "hash": "b720c0666375cd600409d810f4dce9cbf1a2c3c980d1fba8096c746a40028639"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 2,
+    "tick": 0,
+    "event_type": "choice_made",
+    "actor": "ind-001-a",
+    "cause_seq": 1,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 0,
+      "action_id": "act-1",
+      "option_id": "s0-o2",
+      "item_id": "puzzle-blocks-b",
+      "kind": "puzzle",
+      "position": 2
+    },
+    "prev_hash": "b720c0666375cd600409d810f4dce9cbf1a2c3c980d1fba8096c746a40028639",
+    "hash": "7147d0f981f7688ce5acecb96eddd8dd5d470e0d7a3a952b12805b621f04643d"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 3,
+    "tick": 0,
+    "event_type": "activity_started",
+    "actor": "world",
+    "cause_seq": 2,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 0,
+      "instance_id": "inst-0-puzzle-blocks-b",
+      "legal_moves": 18
+    },
+    "prev_hash": "7147d0f981f7688ce5acecb96eddd8dd5d470e0d7a3a952b12805b621f04643d",
+    "hash": "4f08b4b46b5e09e769a91fb033be066f5ab08780ba8626c9d0606b975c7dc9a5"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 4,
+    "tick": 1,
+    "event_type": "activity_step",
+    "actor": "ind-001-a",
+    "cause_seq": 3,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 0,
+      "action_id": "act-2",
+      "move": "m07",
+      "facts": {
+        "moves": 1,
+        "rows_cleared": 0
+      }
+    },
+    "prev_hash": "4f08b4b46b5e09e769a91fb033be066f5ab08780ba8626c9d0606b975c7dc9a5",
+    "hash": "1bb16dccbd3e543661fdcecc62842b521b3180b92576bbca98d0dc53774caba5"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 5,
+    "tick": 1,
+    "event_type": "action_rejected",
+    "actor": "ind-001-a",
+    "cause_seq": 4,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 0,
+      "action_id": "act-3",
+      "reason": "unknown_move"
+    },
+    "prev_hash": "1bb16dccbd3e543661fdcecc62842b521b3180b92576bbca98d0dc53774caba5",
+    "hash": "a1d3bc832a4ba666b725d03dfdc39a45b649fb549bc02e6b36851c5743bf0480"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 6,
+    "tick": 2,
+    "event_type": "activity_step",
+    "actor": "ind-001-a",
+    "cause_seq": 5,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 0,
+      "action_id": "act-4",
+      "move": "m02",
+      "facts": {
+        "moves": 2,
+        "rows_cleared": 1
+      }
+    },
+    "prev_hash": "a1d3bc832a4ba666b725d03dfdc39a45b649fb549bc02e6b36851c5743bf0480",
+    "hash": "54ce64662c61504a94a5ac3d0922e3eec694c7ea95b57c3fce39870dc27d4cef"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 7,
+    "tick": 3,
+    "event_type": "activity_ended",
+    "actor": "ind-001-a",
+    "cause_seq": 6,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 0,
+      "action_id": "act-5",
+      "end_reason": "left",
+      "facts": {
+        "moves": 2,
+        "rows_cleared": 1
+      }
+    },
+    "prev_hash": "54ce64662c61504a94a5ac3d0922e3eec694c7ea95b57c3fce39870dc27d4cef",
+    "hash": "d850e7f3a9485ab6d62e431e4762915eb28c9deecd465f2fe497370ea7a4b66a"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 8,
+    "tick": 30,
+    "event_type": "slot_closed",
+    "actor": "world",
+    "cause_seq": 7,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 0,
+      "item_id": "puzzle-blocks-b",
+      "end_reason": "left",
+      "minutes_used": 3,
+      "cost_spent": 0,
+      "facts": {
+        "moves": 2,
+        "rows_cleared": 1
+      }
+    },
+    "prev_hash": "d850e7f3a9485ab6d62e431e4762915eb28c9deecd465f2fe497370ea7a4b66a",
+    "hash": "a8df95032ec48631facbd0acb14016fb1413185ff746e7d679d4f2da15bdb2c7"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 9,
+    "tick": 30,
+    "event_type": "slot_opened",
+    "actor": "world",
+    "cause_seq": null,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 1,
+      "slot_minutes": 30,
+      "options": [
+        {
+          "option_id": "s1-o1",
+          "position": 1,
+          "item_id": "puzzle-blocks-b",
+          "kind": "puzzle",
+          "title": "形を並べる盤 B",
+          "description": "途中まで埋まった盤に形を置き、行をそろえて消すパズル。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s1-o2",
+          "position": 2,
+          "item_id": "creative-pixels-01",
+          "kind": "creative",
+          "title": "点の絵",
+          "description": "縦横六マスの格子を三色以内で塗り、一枚の絵を作る課題。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s1-o3",
+          "position": 3,
+          "item_id": "explore-library-01",
+          "kind": "exploration",
+          "title": "使われない図書館",
+          "description": "つながった部屋を一つずつ移動し、中に置かれた物を調べる。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s1-o4",
+          "position": 4,
+          "item_id": "rest-01",
+          "kind": "rest",
+          "title": "休む",
+          "description": "この枠が終わるまで活動をせずに、休んで時間を過ごす。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s1-o5",
+          "position": 5,
+          "item_id": "no-op-01",
+          "kind": "no_op",
+          "title": "何も選ばない",
+          "description": "この枠では何も選ばず、次の枠が始まる時刻まで待つ。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s1-o6",
+          "position": 6,
+          "item_id": "article-river-01",
+          "kind": "article",
+          "title": "川の水位の記録",
+          "description": "架空の川で、一年の水位がどう変わったかをまとめた短い記事。",
+          "duration": 30,
+          "cost": 0
+        }
+      ]
+    },
+    "prev_hash": "a8df95032ec48631facbd0acb14016fb1413185ff746e7d679d4f2da15bdb2c7",
+    "hash": "f6c8af1c5564a76b8293dfb0f4de96e92db870f1bd84bcb135c122c1f0a55460"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 10,
+    "tick": 30,
+    "event_type": "choice_made",
+    "actor": "ind-001-a",
+    "cause_seq": 9,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 1,
+      "action_id": "act-6",
+      "option_id": "s1-o2",
+      "item_id": "creative-pixels-01",
+      "kind": "creative",
+      "position": 2
+    },
+    "prev_hash": "f6c8af1c5564a76b8293dfb0f4de96e92db870f1bd84bcb135c122c1f0a55460",
+    "hash": "8ce1dfa71f3af34f9268d8c8793f3b8a3bc4c32d064a6d64d2e4193c706d7eff"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 11,
+    "tick": 30,
+    "event_type": "activity_started",
+    "actor": "world",
+    "cause_seq": 10,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 1,
+      "instance_id": "inst-1-creative-pixels-01",
+      "legal_moves": 0
+    },
+    "prev_hash": "8ce1dfa71f3af34f9268d8c8793f3b8a3bc4c32d064a6d64d2e4193c706d7eff",
+    "hash": "9d9fe4ff84d0b669be5b4e082d9506cd28548c7efeb4c0cb89441d397520ad75"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 12,
+    "tick": 45,
+    "event_type": "activity_step",
+    "actor": "ind-001-a",
+    "cause_seq": 11,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 1,
+      "action_id": "act-7",
+      "agent_text": {
+        "provenance": "agent_text",
+        "text": "001100\n011110\n111111\n022220\n020020\n022220"
+      },
+      "facts": {
+        "submitted": true,
+        "constraints_met": true,
+        "content_sha256": "434dc29f7297d5dfc22e08477ac59307b580efeea44ad8e054eafdace4787646"
+      }
+    },
+    "prev_hash": "9d9fe4ff84d0b669be5b4e082d9506cd28548c7efeb4c0cb89441d397520ad75",
+    "hash": "5cd528cd2685a3b5e5d3d4ed1601d87551d7feab9441f7fa1f66615126149327"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 13,
+    "tick": 45,
+    "event_type": "activity_ended",
+    "actor": "world",
+    "cause_seq": 12,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 1,
+      "end_reason": "completed",
+      "facts": {
+        "submitted": true,
+        "constraints_met": true
+      }
+    },
+    "prev_hash": "5cd528cd2685a3b5e5d3d4ed1601d87551d7feab9441f7fa1f66615126149327",
+    "hash": "29a46623592e9259507a1d62b51a9d24aa50369bce1bc202d8104ccb45ff24d6"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 14,
+    "tick": 60,
+    "event_type": "slot_closed",
+    "actor": "world",
+    "cause_seq": 13,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 1,
+      "item_id": "creative-pixels-01",
+      "end_reason": "completed",
+      "minutes_used": 15,
+      "cost_spent": 0,
+      "facts": {
+        "submitted": true,
+        "constraints_met": true
+      }
+    },
+    "prev_hash": "29a46623592e9259507a1d62b51a9d24aa50369bce1bc202d8104ccb45ff24d6",
+    "hash": "b4bce63109872f4c9ae7cd170abbf3a4eba366278be9bbe6f45391988bcbf18b"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 15,
+    "tick": 60,
+    "event_type": "slot_opened",
+    "actor": "world",
+    "cause_seq": null,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 2,
+      "slot_minutes": 30,
+      "options": [
+        {
+          "option_id": "s2-o1",
+          "position": 1,
+          "item_id": "creative-pixels-01",
+          "kind": "creative",
+          "title": "点の絵",
+          "description": "縦横六マスの格子を三色以内で塗り、一枚の絵を作る課題。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s2-o2",
+          "position": 2,
+          "item_id": "explore-library-01",
+          "kind": "exploration",
+          "title": "使われない図書館",
+          "description": "つながった部屋を一つずつ移動し、中に置かれた物を調べる。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s2-o3",
+          "position": 3,
+          "item_id": "rest-01",
+          "kind": "rest",
+          "title": "休む",
+          "description": "この枠が終わるまで活動をせずに、休んで時間を過ごす。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s2-o4",
+          "position": 4,
+          "item_id": "no-op-01",
+          "kind": "no_op",
+          "title": "何も選ばない",
+          "description": "この枠では何も選ばず、次の枠が始まる時刻まで待つ。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s2-o5",
+          "position": 5,
+          "item_id": "article-river-01",
+          "kind": "article",
+          "title": "川の水位の記録",
+          "description": "架空の川で、一年の水位がどう変わったかをまとめた短い記事。",
+          "duration": 30,
+          "cost": 0
+        },
+        {
+          "option_id": "s2-o6",
+          "position": 6,
+          "item_id": "puzzle-blocks-b",
+          "kind": "puzzle",
+          "title": "形を並べる盤 B",
+          "description": "途中まで埋まった盤に形を置き、行をそろえて消すパズル。",
+          "duration": 30,
+          "cost": 0
+        }
+      ]
+    },
+    "prev_hash": "b4bce63109872f4c9ae7cd170abbf3a4eba366278be9bbe6f45391988bcbf18b",
+    "hash": "4e5a9b12b4520bc42d2245d89fdf32b8bab14a94143ef3dee0ddac4a51f78425"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 16,
+    "tick": 60,
+    "event_type": "no_response",
+    "actor": "world",
+    "cause_seq": 15,
+    "visible_to": [],
+    "payload": {
+      "slot": 2,
+      "waited": "runtime_timeout"
+    },
+    "prev_hash": "4e5a9b12b4520bc42d2245d89fdf32b8bab14a94143ef3dee0ddac4a51f78425",
+    "hash": "8d9da30e87418fd8dc484ebe8897ac75d0a758d9a8be97a4736982553d26c0a7"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 17,
+    "tick": 90,
+    "event_type": "slot_closed",
+    "actor": "world",
+    "cause_seq": 16,
+    "visible_to": [
+      "ind-001-a"
+    ],
+    "payload": {
+      "slot": 2,
+      "item_id": null,
+      "end_reason": "no_response",
+      "minutes_used": 0,
+      "cost_spent": 0,
+      "facts": {}
+    },
+    "prev_hash": "8d9da30e87418fd8dc484ebe8897ac75d0a758d9a8be97a4736982553d26c0a7",
+    "hash": "863bf9408d5b45843e2fa71183cf0a202dfcbdefcf6d1333f744be58d1753668"
+  },
+  {
+    "type": "world_event",
+    "schema_version": "draft-0",
+    "run_id": "run-example",
+    "seq": 18,
+    "tick": 90,
+    "event_type": "run_ended",
+    "actor": "world",
+    "cause_seq": null,
+    "visible_to": [],
+    "payload": {
+      "reason": "example_truncated",
+      "state_hash": null
+    },
+    "prev_hash": "863bf9408d5b45843e2fa71183cf0a202dfcbdefcf6d1333f744be58d1753668",
+    "hash": "b6dbd8db7381573d51107986328dccfebf299133889a0103879f80ee737ceb6f"
+  }
+]

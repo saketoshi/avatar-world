@@ -9,6 +9,9 @@ Controlled environments, games, experiences and social simulations for AI agents
 P2 — Genomeの基準実験後、模擬環境で研究する。
 
 - [研究・開発指示書 / Research and development plan](IMPLEMENTATION_PLAN.md)
+- [W0: 既存環境の比較と実測](docs/research/W0_ENVIRONMENT_COMPARISON.md)
+- [ADR 0001: 小さな決定的環境を自作する](docs/adr/0001-small-deterministic-world.md)（提案）
+- [W1: 環境と出来事の設計案](docs/design/W1_ENVIRONMENT.md)、[選択の実験の設計案](docs/design/W1_EXPERIMENT.md)（draft-0、未実装）
 - [2040年の長期ビジョン](https://github.com/saketoshi/avatar-forge/blob/main/VISION_2040.md)
 - [全体ロードマップ・リポジトリ責務](https://github.com/saketoshi/avatar-forge/blob/main/PORTFOLIO_ROADMAP.md)
 

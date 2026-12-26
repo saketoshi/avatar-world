@@ -1,0 +1,6 @@
+{"test":"scale","requested":5,"joined":5,"failedJoin":0,"simSeconds":60,"wallMs":269.7,"msPerSimSecond":4.5,"realtimeFactor":222.4,"agentOps":123,"worldDocBytes":2110,"hash":"e4df3a5e83ec"}
+{"test":"scale","requested":25,"joined":25,"failedJoin":0,"simSeconds":60,"wallMs":2057.6,"msPerSimSecond":34.29,"realtimeFactor":29.2,"agentOps":870,"worldDocBytes":12368,"hash":"fbfedb706841"}
+{"test":"scale","requested":100,"joined":100,"failedJoin":0,"simSeconds":60,"wallMs":12211.5,"msPerSimSecond":203.52,"realtimeFactor":4.9,"agentOps":3439,"worldDocBytes":41387,"hash":"570cfd87b363"}
+{"test":"scale","requested":300,"joined":300,"failedJoin":0,"simSeconds":60,"wallMs":33726.7,"msPerSimSecond":562.11,"realtimeFactor":1.8,"agentOps":8913,"worldDocBytes":105868,"hash":"acf3b29dda4d"}
+{"test":"repeat_native_random","a":"ad7af8462b63","b":"d6b7fe3573bf"}
+{"test":"repeat_patched_seed","a":"426614546cfb","b":"426614546cfb"}
