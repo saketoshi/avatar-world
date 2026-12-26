@@ -19,9 +19,9 @@ Worldは、相手がどの実験群かも、どんな性格かも知らない。
 
 ## 2. 時間
 
-- 最小単位は1分。`tick`は開始からの分数で、整数だけを使う。
+- 最小単位は1分。`tick`は、世界の開始（1日目の0:00）からの分数で、整数だけを使う。夜や昼も数えるので、日をまたぐ間隔も正しく伝わる。
 - 1日の自由時間は18:00から22:00までの240分。これを30分の枠8つに分ける。
-- 枠の始まりに1回だけ選ぶ。外向きには`day03T19:00`の形で示す。
+- 枠の始まりに1回だけ選ぶ。1日目の最初の枠は`tick` 1080になる。Genomeへ渡す`sim_time`は秒なので、`tick`を60倍する。人が読む画面では`day03T19:00`の形にする。
 - 実時刻はWorldの記録に入れない。必要ならRuntimeが外側に付ける。
 
 途中でやめても、その枠の残りは空き時間になり、次の選択は次の枠まで来ない。早くやめた個体だけ選択の回数が増えるのを防ぐためである。
@@ -128,19 +128,24 @@ LLMの呼び出しは、1体1日あたり最大で168回になる（8枠 ×（�
 
 ### Genome
 
-[データとイベントの案](https://github.com/saketoshi/avatar-genome/blob/claude/project-thread-bnsd73/docs/research/CONTRACT_DRAFT.md)に合わせ、Worldの記録から次の2つを作って渡す。
+[データとイベントの案](https://github.com/saketoshi/avatar-genome/pull/1)に合わせ、Worldの記録から次の2つを作って渡す。
 
 | Worldの記録 | Genomeの型 |
 |---|---|
 | `slot_opened` | `event`（`event_type: "slot_opened"`、選択肢は`options`） |
 | `slot_closed` | `outcome`（事実は`facts`） |
 
-`appraisal_hints`は出さない。確認したい点は次のとおり。
+`appraisal_hints`は出さない。`recorded_at`はRuntimeが付ける。
 
-1. `event.recorded_at`は実時刻なので、Worldは書けない。Runtimeが付ける形にしたい。
-2. `outcome.status`に「途中でやめた」がない。好みを見る大事な手がかりなので`left`を足してほしい。それまでは`cancelled`とし、`facts.end_reason`に残す。
-3. 活動の中の一手にも`rest`か`no_op`の候補を求めると、パズルの手の一覧が合わない。自由な選択の場面だけの条件にしたい。
-4. `cost`と`duration`は整数にしたい。
+| 枠の終わり方 | `outcome.status` |
+|---|---|
+| `completed`、`time_up`、`game_over`、`no_op` | `done` |
+| `left` | `left` |
+| `limit` | `cancelled` |
+| 活動を始めたあとの`invalid`、`no_response` | `failed` |
+| 選ぶ前の`invalid`、`no_response` | `outcome`を作らない。Runtimeが実験の記録に失敗として残す |
+
+元の`end_reason`は`facts`に入れる。こちらから出した4つの要望（`left`の追加など）は、Genomeの案（[PR 1](https://github.com/saketoshi/avatar-genome/pull/1)）に反映済み。
 
 ### Protocol
 
