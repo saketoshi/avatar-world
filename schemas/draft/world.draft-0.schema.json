@@ -192,7 +192,7 @@
         "position": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 6
+          "maximum": 10
         },
         "item_id": {
           "type": "string",
@@ -338,99 +338,226 @@
                     "type": "integer",
                     "minimum": 0
                   },
+                  "menu_profile": {
+                    "enum": [
+                      "main",
+                      "market"
+                    ]
+                  },
                   "slot_minutes": {
                     "type": "integer",
                     "minimum": 0
                   },
                   "options": {
                     "type": "array",
-                    "minItems": 6,
-                    "maxItems": 6,
                     "items": {
                       "$ref": "#/$defs/option"
-                    },
-                    "allOf": [
-                      {
-                        "contains": {
-                          "properties": {
-                            "kind": {
-                              "const": "article"
-                            }
-                          },
-                          "required": [
-                            "kind"
-                          ]
-                        }
-                      },
-                      {
-                        "contains": {
-                          "properties": {
-                            "kind": {
-                              "const": "puzzle"
-                            }
-                          },
-                          "required": [
-                            "kind"
-                          ]
-                        }
-                      },
-                      {
-                        "contains": {
-                          "properties": {
-                            "kind": {
-                              "const": "creative"
-                            }
-                          },
-                          "required": [
-                            "kind"
-                          ]
-                        }
-                      },
-                      {
-                        "contains": {
-                          "properties": {
-                            "kind": {
-                              "const": "exploration"
-                            }
-                          },
-                          "required": [
-                            "kind"
-                          ]
-                        }
-                      },
-                      {
-                        "contains": {
-                          "properties": {
-                            "kind": {
-                              "const": "rest"
-                            }
-                          },
-                          "required": [
-                            "kind"
-                          ]
-                        }
-                      },
-                      {
-                        "contains": {
-                          "properties": {
-                            "kind": {
-                              "const": "no_op"
-                            }
-                          },
-                          "required": [
-                            "kind"
-                          ]
-                        }
-                      }
-                    ]
+                    }
                   }
                 },
                 "required": [
                   "slot",
+                  "menu_profile",
                   "slot_minutes",
                   "options"
                 ],
-                "additionalProperties": false
+                "additionalProperties": false,
+                "oneOf": [
+                  {
+                    "properties": {
+                      "menu_profile": {
+                        "const": "main"
+                      },
+                      "options": {
+                        "minItems": 6,
+                        "maxItems": 6,
+                        "allOf": [
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "article"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "puzzle"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "creative"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "exploration"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "rest"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "no_op"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "properties": {
+                      "menu_profile": {
+                        "const": "market"
+                      },
+                      "options": {
+                        "minItems": 10,
+                        "maxItems": 10,
+                        "allOf": [
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "article"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 2,
+                            "maxContains": 2
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "puzzle"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 2,
+                            "maxContains": 2
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "creative"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 2,
+                            "maxContains": 2
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "exploration"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 2,
+                            "maxContains": 2
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "rest"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          },
+                          {
+                            "contains": {
+                              "properties": {
+                                "kind": {
+                                  "const": "no_op"
+                                }
+                              },
+                              "required": [
+                                "kind"
+                              ]
+                            },
+                            "minContains": 1,
+                            "maxContains": 1
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
               }
             }
           }
@@ -477,7 +604,7 @@
                   "position": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 6
+                    "maximum": 10
                   }
                 },
                 "required": [
@@ -525,6 +652,7 @@
                       "no_op",
                       "invalid",
                       "no_response",
+                      "denied",
                       "limit"
                     ]
                   },

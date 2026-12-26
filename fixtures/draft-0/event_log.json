@@ -35,6 +35,7 @@
     ],
     "payload": {
       "slot": 0,
+      "menu_profile": "main",
       "slot_minutes": 30,
       "options": [
         {
@@ -100,7 +101,7 @@
       ]
     },
     "prev_hash": "e1bde069c8ba92dcfca6f1d13fb7c99fda696791e26f96f666f02a08c97485b2",
-    "hash": "611c4b90a3d3bb6033bdfcd3c0056da7c9f3cc3f2b1712c122be190ae0eeefa7"
+    "hash": "3de844f76211b3bf7315ba13dac8234c13e5a5766a5a3d1d4913b107591440f5"
   },
   {
     "type": "world_event",
@@ -122,8 +123,8 @@
       "kind": "puzzle",
       "position": 2
     },
-    "prev_hash": "611c4b90a3d3bb6033bdfcd3c0056da7c9f3cc3f2b1712c122be190ae0eeefa7",
-    "hash": "c9f529344272512a90a504b24f135668adb5ccc9b5a617f2c1ceb373548d699b"
+    "prev_hash": "3de844f76211b3bf7315ba13dac8234c13e5a5766a5a3d1d4913b107591440f5",
+    "hash": "217b0dc78cf6230a24ee38bf2d71465ab7458fb5ef9907e2fc99294607ebe02a"
   },
   {
     "type": "world_event",
@@ -142,8 +143,8 @@
       "instance_id": "inst-0-puzzle-blocks-b",
       "legal_moves": 18
     },
-    "prev_hash": "c9f529344272512a90a504b24f135668adb5ccc9b5a617f2c1ceb373548d699b",
-    "hash": "90855083f394d5c659f0f596a5151b010fab14aa37d35eb3b1c8c55b1a96d1d1"
+    "prev_hash": "217b0dc78cf6230a24ee38bf2d71465ab7458fb5ef9907e2fc99294607ebe02a",
+    "hash": "5b72fdb5d9b31ad246b2383da986ed1072fb36d6cdfdfa628aa877a7ce6bd71e"
   },
   {
     "type": "world_event",
@@ -166,8 +167,8 @@
         "rows_cleared": 0
       }
     },
-    "prev_hash": "90855083f394d5c659f0f596a5151b010fab14aa37d35eb3b1c8c55b1a96d1d1",
-    "hash": "39d4fd6e88336ef864e2f91e325d09a114a2533e37d235a1a596968022b03149"
+    "prev_hash": "5b72fdb5d9b31ad246b2383da986ed1072fb36d6cdfdfa628aa877a7ce6bd71e",
+    "hash": "c676e8e246e23618c8459bbeb72c776129722815a1ab6067fe9930f6ba3f13d8"
   },
   {
     "type": "world_event",
@@ -186,8 +187,8 @@
       "action_id": "act-3",
       "reason": "unknown_move"
     },
-    "prev_hash": "39d4fd6e88336ef864e2f91e325d09a114a2533e37d235a1a596968022b03149",
-    "hash": "194566e53babe7a3a6f3aab016df50b8dc1f29d3f1a20b1b57e296dee739cc3c"
+    "prev_hash": "c676e8e246e23618c8459bbeb72c776129722815a1ab6067fe9930f6ba3f13d8",
+    "hash": "a2564a985370a523e1b292607d6e1fbd7c8fecf0a8480834676a60cf73ed1af3"
   },
   {
     "type": "world_event",
@@ -210,8 +211,8 @@
         "rows_cleared": 1
       }
     },
-    "prev_hash": "194566e53babe7a3a6f3aab016df50b8dc1f29d3f1a20b1b57e296dee739cc3c",
-    "hash": "e4e596927b109bd23890f409904d5f003a0ddbcfbeef100b3ee6572fd4ac8819"
+    "prev_hash": "a2564a985370a523e1b292607d6e1fbd7c8fecf0a8480834676a60cf73ed1af3",
+    "hash": "5439000d31d4aeb7a3f988dca55ccd0d703a78ea1611c8da35ce812e74ba51cf"
   },
   {
     "type": "world_event",
@@ -234,8 +235,8 @@
         "rows_cleared": 1
       }
     },
-    "prev_hash": "e4e596927b109bd23890f409904d5f003a0ddbcfbeef100b3ee6572fd4ac8819",
-    "hash": "d2b1094a5de0efdf15d75ed2bf2021ae0bf18f245efa798b5025701e59388cff"
+    "prev_hash": "5439000d31d4aeb7a3f988dca55ccd0d703a78ea1611c8da35ce812e74ba51cf",
+    "hash": "c514ab28e9a189f34d9b40296b548ccc5d653f03013314d07a6afd2d9330f514"
   },
   {
     "type": "world_event",
@@ -260,8 +261,8 @@
         "rows_cleared": 1
       }
     },
-    "prev_hash": "d2b1094a5de0efdf15d75ed2bf2021ae0bf18f245efa798b5025701e59388cff",
-    "hash": "b73cf49c136b400183064e8be04baad57f42ab35c6b7962c7e9f6c8778ec9cfb"
+    "prev_hash": "c514ab28e9a189f34d9b40296b548ccc5d653f03013314d07a6afd2d9330f514",
+    "hash": "5105261980731036718b7b8fcd217f6305e87c119abe51f65954c5c4d1bc71eb"
   },
   {
     "type": "world_event",
@@ -277,6 +278,7 @@
     ],
     "payload": {
       "slot": 1,
+      "menu_profile": "main",
       "slot_minutes": 30,
       "options": [
         {
@@ -341,8 +343,8 @@
         }
       ]
     },
-    "prev_hash": "b73cf49c136b400183064e8be04baad57f42ab35c6b7962c7e9f6c8778ec9cfb",
-    "hash": "75cce630c19d19118460e939d1d05b8717bc3e8cdd44131791734927f3565782"
+    "prev_hash": "5105261980731036718b7b8fcd217f6305e87c119abe51f65954c5c4d1bc71eb",
+    "hash": "9d3bdad908d0c10d0210c05d2f3257cbc3a2bb4b8f802a6ebadacde77a14f6e0"
   },
   {
     "type": "world_event",
@@ -364,8 +366,8 @@
       "kind": "creative",
       "position": 2
     },
-    "prev_hash": "75cce630c19d19118460e939d1d05b8717bc3e8cdd44131791734927f3565782",
-    "hash": "309ec000c13ad850bcafc717dacbe910bed97ca34f964a6f882868fba826eaee"
+    "prev_hash": "9d3bdad908d0c10d0210c05d2f3257cbc3a2bb4b8f802a6ebadacde77a14f6e0",
+    "hash": "26e488be5a8945d622189ef1078868c2f7d3acedf16163c35a599a3e2a33f454"
   },
   {
     "type": "world_event",
@@ -384,8 +386,8 @@
       "instance_id": "inst-1-creative-pixels-01",
       "legal_moves": 0
     },
-    "prev_hash": "309ec000c13ad850bcafc717dacbe910bed97ca34f964a6f882868fba826eaee",
-    "hash": "ab7c9708867fdb37c410daa0225a7d9e40e21a7fe5670dd6c4418acca8db8f18"
+    "prev_hash": "26e488be5a8945d622189ef1078868c2f7d3acedf16163c35a599a3e2a33f454",
+    "hash": "fedbf0e2a8cfb39634704cb1eaadead05412d0e0c6f7990206f6a907b6f840f0"
   },
   {
     "type": "world_event",
@@ -412,8 +414,8 @@
         "content_sha256": "434dc29f7297d5dfc22e08477ac59307b580efeea44ad8e054eafdace4787646"
       }
     },
-    "prev_hash": "ab7c9708867fdb37c410daa0225a7d9e40e21a7fe5670dd6c4418acca8db8f18",
-    "hash": "2d3ef2016f80f1e4afe4eae67b7dcbe0837872d6daba788862c1e8d3ca0c1af2"
+    "prev_hash": "fedbf0e2a8cfb39634704cb1eaadead05412d0e0c6f7990206f6a907b6f840f0",
+    "hash": "913b668e98a8db717615964f51fefd70825cc729763e995cab573cda3adbbe51"
   },
   {
     "type": "world_event",
@@ -435,8 +437,8 @@
         "constraints_met": true
       }
     },
-    "prev_hash": "2d3ef2016f80f1e4afe4eae67b7dcbe0837872d6daba788862c1e8d3ca0c1af2",
-    "hash": "a913bf55235596483a68393b1d32928330814432b2e4a2c56333d33484029eef"
+    "prev_hash": "913b668e98a8db717615964f51fefd70825cc729763e995cab573cda3adbbe51",
+    "hash": "746387bda5856ea0fe64f50c0bf6b184388b916d97c40a4a50d9bbff3ae313ca"
   },
   {
     "type": "world_event",
@@ -461,8 +463,8 @@
         "constraints_met": true
       }
     },
-    "prev_hash": "a913bf55235596483a68393b1d32928330814432b2e4a2c56333d33484029eef",
-    "hash": "91423a08f86edbe86c18bf722355c82591718d65bce0cb5b9790f944778b5fe4"
+    "prev_hash": "746387bda5856ea0fe64f50c0bf6b184388b916d97c40a4a50d9bbff3ae313ca",
+    "hash": "a64bb280609d96095d162918e64572e1d1bfe70dd885cd2ccb9244dd45a689d9"
   },
   {
     "type": "world_event",
@@ -478,6 +480,7 @@
     ],
     "payload": {
       "slot": 2,
+      "menu_profile": "main",
       "slot_minutes": 30,
       "options": [
         {
@@ -542,8 +545,8 @@
         }
       ]
     },
-    "prev_hash": "91423a08f86edbe86c18bf722355c82591718d65bce0cb5b9790f944778b5fe4",
-    "hash": "48be7d993f2bb47b4dc561784042cbd65f43f15768ba505834a776843513ee2a"
+    "prev_hash": "a64bb280609d96095d162918e64572e1d1bfe70dd885cd2ccb9244dd45a689d9",
+    "hash": "0c1591e54d907930b9a1615f73f99600f1e2a8182068a06622584b46a67c6ae3"
   },
   {
     "type": "world_event",
@@ -559,8 +562,8 @@
       "slot": 2,
       "waited": "runtime_timeout"
     },
-    "prev_hash": "48be7d993f2bb47b4dc561784042cbd65f43f15768ba505834a776843513ee2a",
-    "hash": "5a814d3026a7e1b1abe4afa9eb8238a117f89077b997fef389c05e3908d61d0a"
+    "prev_hash": "0c1591e54d907930b9a1615f73f99600f1e2a8182068a06622584b46a67c6ae3",
+    "hash": "83739113781e0ff3791b1322e50700dc26e8d8833111c157dbb3dd18a140d569"
   },
   {
     "type": "world_event",
@@ -582,8 +585,8 @@
       "cost_spent": 0,
       "facts": {}
     },
-    "prev_hash": "5a814d3026a7e1b1abe4afa9eb8238a117f89077b997fef389c05e3908d61d0a",
-    "hash": "809993de6d577f231840a0362e287a287f90f04335d56049e50725dcd86eff7f"
+    "prev_hash": "83739113781e0ff3791b1322e50700dc26e8d8833111c157dbb3dd18a140d569",
+    "hash": "218b284e186d5ee97117ef2c08e02f4539aff042f9ac5112a7186b6487d42a8e"
   },
   {
     "type": "world_event",
@@ -599,7 +602,7 @@
       "reason": "example_truncated",
       "state_hash": null
     },
-    "prev_hash": "809993de6d577f231840a0362e287a287f90f04335d56049e50725dcd86eff7f",
-    "hash": "e557703f0443b5779b8d694f1cfd7f7dcf42c4e29cce464df76916af71a8f989"
+    "prev_hash": "218b284e186d5ee97117ef2c08e02f4539aff042f9ac5112a7186b6487d42a8e",
+    "hash": "104a59607620cd386c9044fe712975d139d7436c16aa3f40a4ba9d284fc02fcb"
   }
 ]

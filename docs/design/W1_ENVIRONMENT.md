@@ -61,6 +61,21 @@ Worldは、相手がどの実験群かも、どんな性格かも知らない。
 
 同じ中身がもう一度出る機会も、種で決めておく。これがないと「また選んだ」のか「また出ただけ」なのかを分けられない。
 
+### 出し方の設定
+
+上の6つの規則は主実験の設定`main`である。ほかの調査では、規則を変えずに別の設定を足す。設定名は`slot_opened`に残し、違う設定の結果は合算しない。
+
+| 項目 | `main` | `market`（[avatar-market](https://github.com/saketoshi/avatar-market/pull/1)の需要調査用） |
+|---|---|---|
+| 選択肢 | 6種類を1つずつ、計6つ | `rest`と`no_op`を1つずつ、ほかの4種類を2つずつ、計10 |
+| 並び | 6行のラテン方格 | 10行のラテン方格。10枠で1周する |
+| 日数 | 3の倍数 | 5の倍数（40枠で4周） |
+| 費用 | すべて0 | 設定に置いた`item_id`ごとの整数。`rest`と`no_op`は0 |
+
+`market`でも、選択肢の列と費用は種だけで決め、個体の選択や残高では変えない。同じ種類の2つは、並びの中の別の行として扱う。
+
+費用は活動を始めた時に全額を`cost_spent`に数え、途中でやめても戻さない。Worldは残高を持たず、残高が足りるかはRuntimeが判定する。
+
 ## 5. 行動と失敗
 
 個体から受けるのは次の3つだけ。
@@ -74,6 +89,7 @@ Worldは、相手がどの実験群かも、どんな性格かも知らない。
 - 行動には`action_id`を付ける。同じIDの再送には前と同じ結果を返し、二度実行しない。
 - 規則に合わない行動は状態を変えず、`action_rejected`として残す。3回続いたら、その枠を`invalid`で閉じる。
 - 返答がないときは`no_response`で閉じる。
+- Runtimeが予算や権限を理由に選択を止めたときは、その知らせを受けて`action_rejected`（理由は`denied`）を残し、枠を`denied`で閉じる。上の3回には数えず、`no_op`とも分ける。
 - **失敗を`no_op`に数えない。** 数えると、壊れた返答が「控えめな性格」に見えてしまう。
 
 ## 6. 出来事の記録
@@ -99,7 +115,7 @@ Worldは、相手がどの実験群かも、どんな性格かも知らない。
 
 個体が書いた文章は、`payload.agent_text`に`provenance: "agent_text"`を付けて入れる。「宝を見つけた」と書いても、`found`には何も加わらない。
 
-`slot_closed`には全員分の終わり方が入る。`end_reason`は`completed`、`left`、`time_up`、`game_over`、`no_op`、`invalid`、`no_response`、`limit`のどれか。1枠の20手を使い切ったときは`time_up`とし、`limit`は体数、日数、費用など実行全体の上限で打ち切られたときだけに使う。
+`slot_closed`には全員分の終わり方が入る。`end_reason`は`completed`、`left`、`time_up`、`game_over`、`no_op`、`invalid`、`no_response`、`denied`、`limit`のどれか。1枠の20手を使い切ったときは`time_up`とし、`limit`は体数、日数、費用など実行全体の上限で打ち切られたときだけに使う。
 
 ## 7. 乱数、再実行、分岐
 
@@ -142,6 +158,7 @@ LLMの呼び出しは、1体1日あたり最大で168回になる（8枠 ×（�
 | `completed`、`time_up`、`game_over`、`no_op` | `done` |
 | `left` | `left` |
 | `limit` | `cancelled` |
+| `denied` | `denied` |
 | 活動を始めたあとの`invalid`、`no_response` | `failed` |
 | 選ぶ前の`invalid`、`no_response` | `outcome`を作らない。Runtimeが実験の記録に失敗として残す |
 
@@ -151,7 +168,7 @@ LLMの呼び出しは、1体1日あたり最大で168回になる（8枠 ×（�
 
 ### Protocol
 
-[結果の記録の案](https://github.com/saketoshi/avatar-protocol/pull/1)は`slot_closed`から作れる。`outcome`は、`completed`、`time_up`、`game_over`を`completed`に、`left`を`left`に、`limit`を`canceled`に、活動を始めたあとの`invalid`と`no_response`を`failed`に写す。`limit`は外からの打ち切りで、個体や活動の失敗ではない。`no_op`と、選ぶ前の`invalid`、`no_response`では記録を出さない。時刻は`time.clock`を`simulated`とし、Genomeと同じく世界の開始からの秒数を入れる。`receiptId`は`run_id`と`seq`の組から作り、再実行では同じ値、別の実行や分岐では違う値にする。どちらもProtocol側の案（`61e5bef`）に反映済み。
+[結果の記録の案](https://github.com/saketoshi/avatar-protocol/pull/1)は`slot_closed`から作れる。`outcome`は、`completed`、`time_up`、`game_over`を`completed`に、`left`を`left`に、`limit`を`canceled`に、活動を始めたあとの`invalid`と`no_response`を`failed`に写す。`limit`は外からの打ち切りで、個体や活動の失敗ではない。`no_op`、`denied`と、選ぶ前の`invalid`、`no_response`では記録を出さない。時刻は`time.clock`を`simulated`とし、Genomeと同じく世界の開始からの秒数を入れる。`receiptId`は`run_id`と`seq`の組から作り、再実行では同じ値、別の実行や分岐では違う値にする。どちらもProtocol側の案（`61e5bef`）に反映済み。
 
 ### Runtime
 
@@ -169,7 +186,7 @@ Runtimeは、落ちたあとに同じ`action_id`で再送したり、停止の�
 2. 途中の保存から再開しても、通して動かした場合と一致する。
 3. 分岐した2本に同じ行動を入れると一致し、違う行動を入れた個体だけが変わる。
 4. 選択肢の列が、個体の行動によらず同じになる。
-5. 6枠ごとに、各種類が各位置に1回ずつ出る。
+5. `main`では6枠ごとに、各種類が各位置に1回ずつ出る。`market`では10枠ごとに、10の選択肢の行が各位置に1回ずつ出る。
 6. 不正な行動、再送、長すぎる文章、返答なしで、状態が壊れない。
 7. 個体の文章に何を書いても、事実の項目が変わらない。
 8. 記録を1文字変えると、検査が失敗する。
