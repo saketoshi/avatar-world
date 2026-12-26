@@ -1,39 +1,39 @@
-# ADR 0001: 小さな決定的環境を自作する
+# ADR 0001: Build a small deterministic environment
 
-- 日付: 2026-12-26
-- 状態: 提案。実装はGenomeの基準実験のあと
-- 根拠: [W0の比較](../research/W0_ENVIRONMENT_COMPARISON.md)
+- Date: 2026-12-26
+- Status: proposed. Implementation comes after Genome's baseline experiment
+- Grounds: [W0 comparison](../research/W0_ENVIRONMENT_COMPARISON.md)
 
-## 決定
+## Decision
 
-W1の環境は、既存のシミュレーターを改造せず、小さな状態遷移として新しく書く。
+The W1 environment is newly written as a small state transition, without modifying an existing simulator.
 
 ```
 step(state, action) -> (state', events[])
 ```
 
-- 1つのプロセスで動き、画面、データベース、常駐サーバーを持たない。
-- 実時刻と乱数を直接読まない。数値はすべて整数にする。
-- 結果はコードが決める。LLMの文章は「そう書いた」という事実としてだけ残す。
-- 言語はPythonの標準ライブラリを第一候補とし、GenomeとRuntimeの言語が決まった時点で確定する。
+- It runs in one process and has no screen, database or resident server.
+- It does not read real time or random numbers directly. All numbers are integers.
+- Code decides the outcomes. LLM text is kept only as the fact that "it wrote this".
+- The first candidate language is Python with its standard library; this is settled once the languages of Genome and Runtime are decided.
 
-## 理由
+## Reasons
 
-1. W1で測りたいのは選択の差で、地図、移動、投稿の配信は要らない。
-2. 分岐させた個体を比べるには、個体以外の条件が完全に同じでなければならない。W0では、AI TownもOASISもそのままでは2回の実行が一致しなかった。
-3. 改造で直せるとしても、AI TownはConvex、OASISはcamel-aiと多数の依存を抱えることになる。
+1. What we want to measure in W1 is differences in choice; maps, movement and delivery of posts are not needed.
+2. To compare branched individuals, every condition other than the individual must be exactly the same. In W0, two runs did not match in either AI Town or OASIS as they are.
+3. Even if modification could fix this, AI Town would bring in Convex, and OASIS camel-ai and many dependencies.
 
-## 選ばなかった案
+## Options not chosen
 
-| 案 | 選ばなかった理由 | 見直す条件 |
+| Option | Why not chosen | When to reconsider |
 |---|---|---|
-| AI Townを改造 | 活動に結果がなく、選択も乱数。Convexに依存する | 画面で見せる段階になったとき |
-| OASISを使う | SNSの再現に特化。記事やパズルの置き場がない | 多人数のSNSを調べるとき |
-| generative_agentsを改造 | 2023年から更新がなく、終了したモデルを前提とする | なし |
-| Concordiaを使う | 結果をLLMの進行役が決めるのが基本 | W2の社会的な場面 |
-| AgentSociety 2を使う | W1には大きい。動作は未確認 | W2の規模が足りなくなったとき |
+| Modify AI Town | Activities have no outcome and choices are random. Depends on Convex | When we reach the stage of showing it on a screen |
+| Use OASIS | Specialized in reproducing social networks. No place for articles or puzzles | When studying a social network with many participants |
+| Modify generative_agents | Not updated since 2023, and assumes models that have been retired | None |
+| Use Concordia | As a rule, an LLM game master decides the outcomes | Social situations in W2 |
+| Use AgentSociety 2 | Too large for W1. Operation not checked | When the scale of W2 is no longer enough |
 
-## 影響
+## Consequences
 
-- 自作した環境が狭すぎて、結果が一般化できない恐れがある。W3の前に、別の環境で同じ傾向が出るかを1つ確かめる。
-- 既存環境との比較はできなくなる。必要ならPettingZoo形式の変換層を足す。
+- The environment we build may be too narrow for results to generalize. Before W3, check in one other environment whether the same tendency appears.
+- Comparison with existing environments becomes impossible. Add a conversion layer in PettingZoo form if needed.

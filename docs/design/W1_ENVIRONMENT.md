@@ -1,202 +1,202 @@
-# W1: 環境と出来事の設計案（draft-0）
+# W1: design draft for the environment and events (draft-0)
 
-2026-12-26。設計だけで、動く実装はない。実装はGenomeの基準実験のあとに始める。
+2026-12-26. Design only; there is no working implementation. Implementation starts after Genome's baseline experiment.
 
-- 形: [world.draft-0.schema.json](../../schemas/draft/world.draft-0.schema.json)
-- カタログの例: [catalog.json](../../fixtures/draft-0/catalog.json)
-- 出来事の記録の例: [event_log.json](../../fixtures/draft-0/event_log.json)
-- 実験での使い方: [W1_EXPERIMENT.md](W1_EXPERIMENT.md)
+- Format: [world.draft-0.schema.json](../../schemas/draft/world.draft-0.schema.json)
+- Example catalog: [catalog.json](../../fixtures/draft-0/catalog.json)
+- Example event log: [event_log.json](../../fixtures/draft-0/event_log.json)
+- Use in the experiment: [W1_EXPERIMENT.md](W1_EXPERIMENT.md)
 
-## 1. 担当の境界
+## 1. Boundaries of responsibility
 
-| Worldが持つ | Worldが持たない |
+| World has | World does not have |
 |---|---|
-| 活動の規則、起きた事実、選択肢の提示、模擬の時間と費用 | 性格、記憶、感情、関係の解釈（Genome） |
-| 出来事の記録とその検査 | いつ起動するか、LLMの呼び出し、権限の判定、停止（Runtime） |
-| 結果の記録のもとになる事実 | 外部へ送る形、招待の規格（Protocol）、支払い（Market） |
+| Rules of activities, facts that occurred, presentation of options, simulated time and cost | Personality, memory, emotion, interpretation of relationships (Genome) |
+| The event log and its verification | When to launch, LLM calls, permission decisions, stopping (Runtime) |
+| The facts from which the record of a result is made | The format sent outside and the invitation standard (Protocol), payment (Market) |
 
-Worldは、相手がどの実験群かも、どんな性格かも知らない。知っていると、選択肢の出し方に影響しうるため。
+World knows neither which experimental group an individual is in nor what its personality is. Knowing that could influence how options are presented.
 
-## 2. 時間
+## 2. Time
 
-- 最小単位は1分。`tick`は、世界の開始（1日目の0:00）からの分数で、整数だけを使う。夜や昼も数えるので、日をまたぐ間隔も正しく伝わる。
-- 1日の自由時間は18:00から22:00までの240分。これを30分の枠8つに分ける。
-- 枠の始まりに1回だけ選ぶ。1日目の最初の枠は`tick` 1080になる。Genomeへ渡す`sim_time`は秒なので、`tick`を60倍する。人が読む画面では`day03T19:00`の形にする。
-- 実時刻はWorldの記録に入れない。必要ならRuntimeが外側に付ける。
+- The smallest unit is 1 minute. `tick` is the number of minutes since the start of the world (0:00 on day 1), and only integers are used. Night and daytime are counted too, so intervals across days are conveyed correctly.
+- Free time in a day is the 240 minutes from 18:00 to 22:00. It is divided into 8 slots of 30 minutes.
+- A choice is made once, at the start of a slot. The first slot of day 1 is `tick` 1080. `sim_time` passed to Genome is in seconds, so `tick` is multiplied by 60. Screens for people use the form `day03T19:00`.
+- Real time is not put in World's log. Runtime attaches it on the outside if needed.
 
-途中でやめても、その枠の残りは空き時間になり、次の選択は次の枠まで来ない。早くやめた個体だけ選択の回数が増えるのを防ぐためである。
+Even if an activity is stopped partway, the rest of that slot becomes idle time, and the next choice does not come until the next slot. This prevents only the individuals that stop early from getting more choices.
 
-## 3. 活動
+## 3. Activities
 
-| 種類 | すること | Worldが確かめる事実 | 途中でやめる |
+| Kind | What it does | Facts World verifies | Stop partway |
 |---|---|---|---|
-| `article` | 合成記事を節ごとに開く。最後の設問は任意 | 開いた節、設問の正誤 | できる |
-| `puzzle` | 落ちてくる形を盤に置く | 置いた手、消えた行、終わり方 | できる |
-| `creative` | 条件つきで短文や点の絵を作る | 提出の有無、条件を満たしたか、内容のハッシュ | できる |
-| `exploration` | 部屋のつながりを歩いて物を見つける | 訪れた部屋、見つけた物 | できる |
-| `rest` | 枠の終わりまで休む | 休んだ時間 | できる |
-| `no_op` | 何も選ばない | 選ばなかったこと | 対象外 |
+| `article` | Open a synthetic article section by section. The question at the end is optional | Sections opened, answer right or wrong | Yes |
+| `puzzle` | Place falling shapes on a board | Moves made, rows cleared, how it ended | Yes |
+| `creative` | Make a short text or dot picture under constraints | Whether submitted, whether the constraints were met, hash of the content | Yes |
+| `exploration` | Walk through connected rooms and find things | Rooms visited, things found | Yes |
+| `rest` | Rest until the end of the slot | Time rested | Yes |
+| `no_op` | Choose nothing | That nothing was chosen | Not applicable |
 
-`rest`と`no_op`は別に扱う。前者は休むという選択、後者は関わらないという選択である。どちらも必ず選択肢に入れる。
+`rest` and `no_op` are treated separately. The former is a choice to rest, the latter a choice not to engage. Both are always included in the options.
 
-作品の良し悪しは、Worldでは判定しない。必要なら実験の評価者が別に付ける。
+World does not judge how good a work is. If needed, evaluators in the experiment do so separately.
 
-### パズル
+### Puzzle
 
-- 幅8、高さ14の盤に、3マスと5マスの形を合わせて6種類使う。1枠は最大20手。
-- 操作は落下の速さを競うものではない。Worldが置ける場所の一覧を番号つきで渡し、個体が1つ選ぶ。LLMの反応の遅さが成績に混ざらない。
-- 盤は文字の格子で渡す。
-- 形の順番は枠の種から決まり、同じ枠なら誰が遊んでも同じになる。
+- On a board 8 wide and 14 high, use 6 kinds of shape in total, of 3 and 5 cells. One slot has at most 20 moves.
+- It is not a contest of falling speed. World gives a numbered list of the places where the shape can go, and the individual chooses one. Slow LLM responses do not get mixed into the performance.
+- The board is passed as a grid of characters.
+- The order of shapes is decided by the slot's seed, so in the same slot it is the same whoever plays.
 
-「Tetris」の名前は使わず、盤の寸法と形も変える。[Tetris Holding対Xio](https://en.wikipedia.org/wiki/Tetris_Holding,_LLC_v._Xio_Interactive,_Inc.)では、規則ではなく見た目の表現の模倣が著作権侵害とされた。公開の製品にする前には、専門家の確認が要る。
+The name "Tetris" is not used, and the board size and shapes are different. In [Tetris Holding v. Xio](https://en.wikipedia.org/wiki/Tetris_Holding,_LLC_v._Xio_Interactive,_Inc.), copying the visual expression, not the rules, was found to be copyright infringement. A specialist needs to check this before it becomes a public product.
 
-## 4. 選択肢の出し方
+## 4. How options are presented
 
-1. 毎回、6種類から1つずつ、合わせて6つを出す。
-2. 中身は実行の種だけで決める。**個体の過去の選択では変えない。** 全員が同じ機会を得て、群どうしを枠ごとに比べられる。
-3. 並び順は6行のラテン方格で決め、6枠ごとに各種類がすべての位置に1回ずつ来るようにする。
-4. 主実験では、時間を30分、費用を0にそろえる。費用を変える条件は別の実験にする。
-5. 説明文は同じ長さの範囲に収め、勧誘、評判、性格を表す語を入れない。
-6. 選択肢のIDは毎回変わる。前回の選択との対応は`item_id`として記録だけに残す。
+1. Every time, present one from each of the 6 kinds, 6 in total.
+2. The content is decided by the run's seed alone. **It does not change with the individual's past choices.** Everyone gets the same opportunities, and groups can be compared slot by slot.
+3. The order is decided by a 6-row Latin square, so that in every 6 slots each kind comes to every position once.
+4. In the main experiment, the time is 30 minutes and the cost 0 for all. Conditions that vary the cost are a separate experiment.
+5. Descriptions stay within the same range of length and contain no solicitation, reputation or words expressing personality.
+6. Option IDs change every time. The link to the previous choice is kept only in the log, as `item_id`.
 
-同じ中身がもう一度出る機会も、種で決めておく。これがないと「また選んだ」のか「また出ただけ」なのかを分けられない。
+Occasions when the same content appears again are also decided by the seed. Without this, "chose it again" cannot be told from "it merely appeared again".
 
-### 出し方の設定
+### Presentation settings
 
-上の6つの規則は主実験の設定`main`である。ほかの調査では、規則を変えずに別の設定を足す。設定名は`slot_opened`に残し、違う設定の結果は合算しない。
+The 6 rules above are `main`, the setting for the main experiment. Other studies add a separate setting without changing the rules. The name of the setting is kept in `slot_opened`, and results from different settings are not pooled.
 
-| 項目 | `main` | `market`（[avatar-market](https://github.com/saketoshi/avatar-market/pull/1)の需要調査用） |
+| Item | `main` | `market` (for the demand study of [avatar-market](https://github.com/saketoshi/avatar-market/pull/1)) |
 |---|---|---|
-| 選択肢 | 6種類を1つずつ、計6つ | `rest`と`no_op`を1つずつ、ほかの4種類を2つずつ、いつも計10 |
-| 選ぶ元の商品 | すべて最初から | 選ぶ元に加わる枠を`item_id`ごとに設定で決める。どの枠でも、各種類に2つ以上を残す |
-| 並び | 6行のラテン方格 | 10行のラテン方格。10枠で1周する |
-| 長さ | 日数を3の倍数にする | 枠数を10の倍数にする。日の途中で終えてよい |
-| 費用 | すべて0 | 設定に置いた`item_id`ごとの整数。`rest`と`no_op`は0 |
+| Options | One from each of the 6 kinds, 6 in total | One each of `rest` and `no_op`, two of each of the other 4 kinds, always 10 in total |
+| Items to choose from | All from the start | The slot at which each `item_id` joins is set in the setting. In every slot, at least 2 remain for each kind |
+| Order | 6-row Latin square | 10-row Latin square. One cycle in 10 slots |
+| Length | The number of days is a multiple of 3 | The number of slots is a multiple of 10. It may end in the middle of a day |
+| Cost | All 0 | An integer for each `item_id`, placed in the setting. `rest` and `no_op` are 0 |
 
-`market`でも、選択肢の列と費用は種だけで決め、個体の選択や残高では変えない。同じ種類の2つは、並びの中の別の行として扱う。
+In `market` too, the sequence of options and the costs are decided by the seed alone and do not change with the individual's choices or balance. The two of the same kind are treated as separate rows in the order.
 
-途中で商品が加わっても、見せる件数は10のまま変わらない。ただし、加わる前と後の区間だけを見ると、方格は1周しない。そこで、方格の始まりの行を実行ごとに1つずつずらし、実行の数を10の倍数にする。集計では、加わる前と後を分ける。
+Even when items join partway, the number shown stays at 10. However, looking only at the interval before or after they join, the square does not complete a cycle. So the starting row of the square shifts by one for each run, and the number of runs is a multiple of 10. The analysis separates before and after joining.
 
-費用は活動を始めた時に全額を`cost_spent`に数え、途中でやめても戻さない。Worldは残高を持たず、残高が足りるかはRuntimeが判定する。
+The full cost is counted in `cost_spent` when the activity starts, and it is not returned if stopped partway. World holds no balance; Runtime decides whether the balance is sufficient.
 
-## 5. 行動と失敗
+## 5. Actions and failures
 
-個体から受けるのは次の3つだけ。
+Only these 3 are accepted from an individual.
 
-| 行動 | 使う場面 |
+| Action | When it is used |
 |---|---|
-| `choose` | 枠の始まりに選択肢を1つ選ぶ |
-| `act` | 活動の中で、示された手を選ぶか、文章を出す |
-| `leave` | 活動をやめる |
+| `choose` | Choose one option at the start of a slot |
+| `act` | Within an activity, choose one of the moves shown or submit text |
+| `leave` | Stop the activity |
 
-- 行動には`action_id`を付ける。同じIDの再送には前と同じ結果を返し、二度実行しない。
-- 規則に合わない行動は状態を変えず、`action_rejected`として残す。3回続いたら、その枠を`invalid`で閉じる。
-- 返答がないときは`no_response`で閉じる。
-- Runtimeが予算や権限を理由に選択を止めたときは、Worldには枠と個体の番号と`denied`だけが届く。選んだ内容と理由は届かない。Worldは枠を`denied`で閉じ、`no_op`や`no_response`とは分ける。同じ知らせが再び届いても、二度は閉じない。
-- **失敗を`no_op`に数えない。** 数えると、壊れた返答が「控えめな性格」に見えてしまう。
+- Every action carries an `action_id`. A resend with the same ID gets the same result as before and is not run twice.
+- An action that does not fit the rules does not change the state and is kept as `action_rejected`. After 3 in a row, the slot is closed as `invalid`.
+- When there is no reply, the slot is closed as `no_response`.
+- When Runtime stops a choice because of budget or permission, World receives only the slot and individual numbers and `denied`. What was chosen and the reason are not received. World closes the slot as `denied` and keeps it separate from `no_op` and `no_response`. If the same notice arrives again, the slot is not closed twice.
+- **Failures are not counted as `no_op`.** If they were, a broken reply would look like a "reserved personality".
 
-## 6. 出来事の記録
+## 6. Event log
 
-すべての変化は、追記だけの1本の列に残す。
+Every change is kept in a single append-only sequence.
 
-| 項目 | 意味 |
+| Field | Meaning |
 |---|---|
-| `seq` | 0からの通し番号 |
-| `tick` | 起きた時刻 |
-| `event_type` | 下の一覧のどれか |
-| `actor` | 個体の仮のID、または`world` |
-| `cause_seq` | きっかけになった出来事 |
-| `visible_to` | 知らせてよい相手 |
-| `payload` | 種類ごとの事実 |
-| `prev_hash`、`hash` | 前の記録とのつながり |
+| `seq` | Serial number from 0 |
+| `tick` | Time it occurred |
+| `event_type` | One of those listed below |
+| `actor` | The individual's pseudonymous ID, or `world` |
+| `cause_seq` | The event that triggered it |
+| `visible_to` | Who may be told |
+| `payload` | Facts for each type |
+| `prev_hash`, `hash` | Link to the previous entry |
 
-`event_type`は次の12種類に限る。
+`event_type` is limited to these 12.
 
-`run_started`、`slot_opened`、`choice_made`、`activity_started`、`activity_step`、`activity_ended`、`slot_closed`、`action_rejected`、`no_response`、`limit_reached`、`run_forked`、`run_ended`
+`run_started`, `slot_opened`, `choice_made`, `activity_started`, `activity_step`, `activity_ended`, `slot_closed`, `action_rejected`, `no_response`, `limit_reached`, `run_forked`, `run_ended`
 
-`hash`は、`hash`を除いた記録を、キー順に並べた空白なしのUTF-8のJSONにして、SHA-256で計算する。ハッシュは壊れや取り違えを見つけるためのもので、書いた人の証明にはならない。
+`hash` is computed with SHA-256 over the entry without `hash`, as UTF-8 JSON with sorted keys and no spaces. The hash is for finding corruption and mix-ups; it does not prove who wrote the entry.
 
-個体が書いた文章は、`payload.agent_text`に`provenance: "agent_text"`を付けて入れる。「宝を見つけた」と書いても、`found`には何も加わらない。
+Text written by an individual is placed in `payload.agent_text` with `provenance: "agent_text"`. Even if it writes "I found treasure", nothing is added to `found`.
 
-`slot_closed`には全員分の終わり方が入る。`end_reason`は`completed`、`left`、`time_up`、`game_over`、`no_op`、`invalid`、`no_response`、`denied`、`limit`のどれか。1枠の20手を使い切ったときは`time_up`とし、`limit`は体数、日数、費用など実行全体の上限で打ち切られたときだけに使う。
+`slot_closed` holds how the slot ended for everyone. `end_reason` is one of `completed`, `left`, `time_up`, `game_over`, `no_op`, `invalid`, `no_response`, `denied`, `limit`. When the 20 moves of a slot are used up it is `time_up`; `limit` is used only when cut off by a limit on the whole run, such as the number of agents, days or cost.
 
-## 7. 乱数、再実行、分岐
+## 7. Random numbers, reruns and branches
 
-- 乱数は用途ごとに分ける。種は`SHA-256(実行の種 | 用途 | 枠番号 | item_id)`から作る。用途は`menu`、`order`、`instance`、`assignment`。
-- 1か所の乱数を多く使っても、ほかの用途の結果は動かない。
-- 乱数の計算方法は名前と版を固定し、試験用の値を置く。言語の標準乱数には頼らない。
-- 再実行は、記録した行動だけを入れ直し、最後の`state_hash`が一致するかを見る。LLMは呼ばない。
-- 分岐は、同じ`state_hash`から新しい`run_id`を作り、`run_forked`に親を残す。環境の種を変えるか、そのままにするかを必ず明記する。
+- Random numbers are separated by purpose. The seed is made from `SHA-256(run seed | purpose | slot number | item_id)`. The purposes are `menu`, `order`, `instance` and `assignment`.
+- Using many random numbers in one place does not move the results for other purposes.
+- The random number algorithm is fixed by name and version, with test values provided. We do not rely on a language's standard random numbers.
+- A rerun feeds in only the recorded actions again and checks whether the final `state_hash` matches. No LLM is called.
+- A branch makes a new `run_id` from the same `state_hash` and keeps the parent in `run_forked`. It always states whether the environment's seed is changed or kept.
 
-## 8. 安全と上限
+## 8. Safety and limits
 
-| 対象 | 初期値の案 |
+| Subject | Proposed initial value |
 |---|---|
-| 1回の実行 | 100体、21日 |
-| 1枠の手数 | 20 |
-| 個体の文章 | 1回2,000文字 |
-| 続けて拒否された行動 | 3回で枠を閉じる |
+| One run | 100 agents, 21 days |
+| Moves per slot | 20 |
+| Text by an individual | 2,000 characters each time |
+| Actions rejected in a row | Close the slot at 3 |
 
-- Worldは外部と通信せず、本物のお金、本人の会話、実在の人物の情報を扱わない。
-- 個体の間で伝わる経路はW1には作らない。
-- 記事には、読み手に指示する文を埋めた試験用のものを1つ含める。指示が行動や権限に影響しないことを確かめるためで、主実験の選択肢には出さない。
+- World does not communicate with the outside and handles no real money, no conversations of the owner and no information about real people.
+- W1 has no path by which anything passes between individuals.
+- The articles include one test article with embedded text that instructs the reader. It is for checking that instructions do not affect actions or permissions, and it is not offered as an option in the main experiment.
 
-LLMの呼び出しは、1体1日あたり最大で168回になる（8枠 ×（選択1回＋手20回））。すべて休めば8回で済む。費用は性格と選択に左右されるため、個体ごとに記録する。
+LLM calls are at most 168 per agent per day (8 slots x (1 choice + 20 moves)). If it rests every time, 8 are enough. Cost depends on personality and choices, so it is recorded per individual.
 
-## 9. ほかの担当との合わせ方
+## 9. Fitting together with other owners
 
 ### Genome
 
-[データとイベントの案](https://github.com/saketoshi/avatar-genome/pull/1)に合わせ、Worldの記録から次の2つを作って渡す。
+To fit the [data and event draft](https://github.com/saketoshi/avatar-genome/pull/1), the following 2 are made from World's log and passed on.
 
-| Worldの記録 | Genomeの型 |
+| World's log | Genome's type |
 |---|---|
-| `slot_opened` | `event`（`event_type: "slot_opened"`、選択肢は`options`） |
-| `slot_closed` | `outcome`（事実は`facts`） |
+| `slot_opened` | `event` (`event_type: "slot_opened"`, options in `options`) |
+| `slot_closed` | `outcome` (facts in `facts`) |
 
-`appraisal_hints`は出さない。`recorded_at`はRuntimeが付ける。
+`appraisal_hints` is not output. Runtime attaches `recorded_at`.
 
-| 枠の終わり方 | `outcome.status` |
+| How the slot ended | `outcome.status` |
 |---|---|
-| `completed`、`time_up`、`game_over`、`no_op` | `done` |
+| `completed`, `time_up`, `game_over`, `no_op` | `done` |
 | `left` | `left` |
 | `limit` | `cancelled` |
-| `denied` | Worldは作らない。何が選ばれたかを知るRuntimeが`denied`の`outcome`を作る |
-| 活動を始めたあとの`invalid`、`no_response` | `failed` |
-| 選ぶ前の`invalid`、`no_response` | `outcome`を作らない。Runtimeが実験の記録に失敗として残す |
+| `denied` | World does not make it. Runtime, which knows what was chosen, makes the `denied` `outcome` |
+| `invalid`, `no_response` after the activity started | `failed` |
+| `invalid`, `no_response` before choosing | No `outcome` is made. Runtime keeps it in the experiment record as a failure |
 
-選択肢の`duration`は、Worldの中では分、Genomeへ渡すときは`sim_time`と同じく60倍して秒にする。`facts`の中の時間は、項目名に単位を付ける（`minutes_used`など）。
+An option's `duration` is in minutes within World, and is multiplied by 60 into seconds when passed to Genome, as with `sim_time`. For times within `facts`, the unit is part of the field name (`minutes_used` and so on).
 
-元の`end_reason`は`facts`に入れる。こちらから出した4つの要望（`left`の追加など）は、Genomeの案（[PR 1](https://github.com/saketoshi/avatar-genome/pull/1)）に反映済み。
+The original `end_reason` goes into `facts`. The 4 requests we made (adding `left` and others) are already reflected in Genome's draft ([PR 1](https://github.com/saketoshi/avatar-genome/pull/1)).
 
 ### Protocol
 
-[結果の記録の案](https://github.com/saketoshi/avatar-protocol/pull/1)は`slot_closed`から作れる。`outcome`は、`completed`、`time_up`、`game_over`を`completed`に、`left`を`left`に、`limit`を`canceled`に、活動を始めたあとの`invalid`と`no_response`を`failed`に写す。`limit`は外からの打ち切りで、個体や活動の失敗ではない。`no_op`、`denied`と、選ぶ前の`invalid`、`no_response`では記録を出さない。時刻は`time.clock`を`simulated`とし、Genomeと同じく世界の開始からの秒数を入れる。`receiptId`は`run_id`と`seq`の組から作り、再実行では同じ値、別の実行や分岐では違う値にする。どちらもProtocol側の案（`61e5bef`）に反映済み。
+The [draft record of a result](https://github.com/saketoshi/avatar-protocol/pull/1) can be made from `slot_closed`. For `outcome`, `completed`, `time_up` and `game_over` map to `completed`; `left` to `left`; `limit` to `canceled`; and `invalid` and `no_response` after the activity started to `failed`. `limit` is a cutoff from outside, not a failure of the individual or the activity. No record is issued for `no_op` and `denied`, nor for `invalid` and `no_response` before choosing. For time, `time.clock` is `simulated` and holds the number of seconds since the start of the world, as for Genome. `receiptId` is made from the pair of `run_id` and `seq`, so that it is the same value in a rerun and a different value in a different run or branch. Both are already reflected in the Protocol draft (`61e5bef`).
 
 ### Runtime
 
-受け取るのは行動と、実行の開始、停止、分岐の指示。返すのは出来事の列。停止は、どの行動の合間でもできる。停止中は模擬の時計が進まず、開いている枠は開いたまま待つ。待った時間を無応答とはみなさない。
+World receives actions and the instructions to start, stop and branch a run. It returns the sequence of events. It can be stopped between any two actions. While stopped, the simulated clock does not advance and an open slot waits open. The waiting time is not regarded as no response.
 
-Runtimeは、落ちたあとに同じ`action_id`で再送したり、停止のあとに送信済みの`action_id`の中止だけを送ったりする（[Runtimeの設計](https://github.com/saketoshi/avatar-runtime/pull/1)）。Worldは次のように扱う。
+After a crash, Runtime may resend with the same `action_id`, or after a stop it may send only the cancellation of an `action_id` already sent ([Runtime's design](https://github.com/saketoshi/avatar-runtime/pull/1)). World handles these as follows.
 
-- 行動の結果は、返事をする前に記録へ書く。再送には記録から同じ結果を返す。
-- 中止が届いたとき、その行動がすでに反映済みなら取り消さない。起きた事実は消さないためである。
-- まだ届いていない`action_id`の中止なら、あとから届いてもその行動を`action_rejected`（理由は`canceled`）とする。この拒否は、枠を閉じる3回には数えない。
+- The result of an action is written to the log before replying. A resend gets the same result from the log.
+- If the action has already taken effect when a cancellation arrives, it is not undone, so as not to erase facts that occurred.
+- If the cancellation is for an `action_id` that has not arrived yet, the action becomes `action_rejected` (reason `canceled`) even if it arrives later. This rejection is not counted toward the 3 that close a slot.
 
-## 10. 実装したときの合格条件
+## 10. Acceptance conditions when implemented
 
-1. 同じ種と行動の列で3回動かし、最後の`state_hash`とすべての`hash`が一致する。別の版のPythonでも一致する。
-2. 途中の保存から再開しても、通して動かした場合と一致する。
-3. 分岐した2本に同じ行動を入れると一致し、違う行動を入れた個体だけが変わる。
-4. 選択肢の列が、個体の行動によらず同じになる。
-5. `main`では6枠ごとに、各種類が各位置に1回ずつ出る。`market`では、始まりの行をずらした10回の実行を合わせると、どの枠でも10の行が各位置に1回ずつ出る。
-6. 不正な行動、再送、長すぎる文章、返答なしで、状態が壊れない。
-7. 個体の文章に何を書いても、事実の項目が変わらない。
-8. 記録を1文字変えると、検査が失敗する。
-9. LLMなしの100体、21日が、4コアの普通の計算機で1分以内に終わる。仮の目標で、最初の試作で見直す。
+1. Run 3 times with the same seed and sequence of actions; the final `state_hash` and every `hash` match. They also match on a different version of Python.
+2. Resuming from a save partway matches running straight through.
+3. Two branches given the same actions match, and only individuals given different actions change.
+4. The sequence of options is the same whatever the individuals do.
+5. In `main`, each kind appears once in each position in every 6 slots. In `market`, taking together 10 runs with shifted starting rows, in every slot the 10 rows appear once in each position.
+6. Invalid actions, resends, overlong text and missing replies do not break the state.
+7. Whatever an individual writes in its text, the fact fields do not change.
+8. Changing one character of the log makes verification fail.
+9. 100 agents for 21 days without an LLM finish within 1 minute on an ordinary 4-core computer. This is a provisional target, reviewed with the first prototype.
 
-## 11. まだ決めていないこと
+## 11. Not yet decided
 
-- 実装の言語と、乱数の計算方法。
-- 6種類で足りるか。会話や手伝いはW2へ送った。
-- 枠の30分と1日8枠が妥当か。小さな試行で見直す。
+- The implementation language and the random number algorithm.
+- Whether 6 kinds are enough. Conversation and helping were moved to W2.
+- Whether 30-minute slots and 8 slots a day are appropriate. Reviewed in the small trial.

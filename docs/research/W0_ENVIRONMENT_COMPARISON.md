@@ -1,111 +1,111 @@
-# W0: 既存環境の比較
+# W0: comparison of existing environments
 
-2026-12-26調査。対象は計画書が指定した3つと、候補として見つかった2つ。採否は [ADR 0001](../adr/0001-small-deterministic-world.md)。
+Survey of 2026-12-26. It covers the 3 named in the plan and 2 found as further candidates. For adoption decisions see [ADR 0001](../adr/0001-small-deterministic-world.md).
 
-## 結論
+## Conclusion
 
-**どれも土台としては採用しない。** W1に必要なのは「同じ種と同じ行動から、必ず同じ出来事が起きる」小さな環境だが、指定の3つはどれもそのままでは満たさない。考え方は次の3点を借りる。
+**None is adopted as the base.** What W1 needs is a small environment where "the same seed and the same actions always lead to the same events", and none of the 3 named ones meets this as it is. We borrow these 3 ideas.
 
-- generative_agents: 実行の状態を丸ごと保存し、そこから分岐させる
-- AI Town: 変更はすべて「入力」として一列に並べ、エンジンだけが状態を書き換える
-- OASIS: 行動の種類を列挙型で閉じ、「何もしない」も正式な行動にする
+- generative_agents: save the whole state of a run and branch from it
+- AI Town: line up every change in a single queue as an "input", and let only the engine rewrite the state
+- OASIS: close the kinds of action with an enumeration, and make "do nothing" a proper action
 
-## 確認した版
+## Versions checked
 
-| 対象 | 版 | 最終更新 | コードのライセンス |
+| Subject | Version | Last updated | License of the code |
 |---|---|---|---|
 | [generative_agents](https://github.com/joonspk-research/generative_agents) | `fe05a71` | 2023-08-11 | Apache-2.0 |
 | [AI Town](https://github.com/a16z-infra/ai-town) | `9a1bd4c` | 2026-12-08 | MIT |
-| [OASIS](https://github.com/camel-ai/oasis) | `d893432`、測定はPyPIの0.2.6 | 2026-12-21 | Apache-2.0 |
-| [Concordia](https://github.com/google-deepmind/concordia) | PyPIの2.4.0 | 2026-03-06 | Apache-2.0 |
-| [AgentSociety 2](https://pypi.org/project/agentsociety2/) | PyPIの2.12.0 | 2026-11-24 | Apache-2.0 |
+| [OASIS](https://github.com/camel-ai/oasis) | `d893432`; measured with 0.2.6 from PyPI | 2026-12-21 | Apache-2.0 |
+| [Concordia](https://github.com/google-deepmind/concordia) | 2.4.0 from PyPI | 2026-03-06 | Apache-2.0 |
+| [AgentSociety 2](https://pypi.org/project/agentsociety2/) | 2.12.0 from PyPI | 2026-11-24 | Apache-2.0 |
 
-AI Townは、計画書のURLが現在も更新されている本体だった。
+For AI Town, the URL in the plan was the original repository, which is still being updated.
 
-コード以外の権利は別に確認が要る。
+Rights to things other than code need a separate check.
 
-- generative_agentsの地図や人物の絵は3人の作家の作品で、READMEは利用者に作家への支援を呼びかけている。Apache-2.0が絵にも及ぶとは書かれていない。
-- AI Townの画像は複数の外部作者の作品で、READMEに出典だけがある。個別の条件は未確認。
-- OASISには実在の投稿に由来するとみられるデータ（`data/twitter_dataset`など）が同梱されている。READMEのライセンス表記は「ソースコード」だけを指す。本計画は合成データだけを使うので、取り込まない。
+- The maps and character art in generative_agents are works by 3 artists, and the README asks users to support them. It does not say that Apache-2.0 extends to the art.
+- The images in AI Town are works by several outside authors, and the README gives only the sources. The individual terms are unchecked.
+- OASIS bundles data that appears to derive from real posts (`data/twitter_dataset` and others). The README's license statement refers only to the "source code". This project uses only synthetic data, so we do not take it in.
 
-## 設計の比較
+## Comparison of designs
 
-| 観点 | generative_agents | AI Town | OASIS |
+| Aspect | generative_agents | AI Town | OASIS |
 |---|---|---|---|
-| 時計 | 1ステップがゲーム内10秒の固定刻み | 実時間に連動。16ミリ秒刻みを約1秒ごとにまとめて処理 | redditは実時間の60倍速、twitterはステップ番号 |
-| 環境の状態 | 140×100マスの地図。物の状態は文章 | 位置、会話、活動。1つの文書に保存 | SQLiteの投稿、フォローなどの表 |
-| 活動を選ぶのは誰か | LLMが1日の予定を文章で作る | **乱数**。読書、空想、園芸の3つから選ぶ。コードに「LLMに選ばせる」というTODOが残る | LLMが道具の呼び出しで選ぶ |
-| 行動の結果を決めるのは誰か | LLMが物の状態を文章で書く | 移動と会話の規則はコード。活動に結果はない | コードとデータベース |
-| 何もしない | 明示の選択肢はない | 明示の選択肢はない | `do_nothing`がある |
-| 社会的な出来事 | 近くの人との会話、記憶を通じた情報の伝播 | 2人の会話。招待、承諾、拒否がある | 投稿、返信、フォロー、グループ、通報、ミュート |
-| 乱数の種 | 指定する仕組みが見当たらない | `Math.random`を直接呼ぶ | `random`と実時刻に依存 |
-| 分岐 | 保存フォルダの複製で可能 | 標準の機能は見当たらない | データベースの複製。標準の機能は見当たらない |
+| Clock | Fixed steps; 1 step is 10 seconds of game time | Tied to real time. Processes 16-millisecond ticks in batches about every second | reddit runs at 60 times real time, twitter uses the step number |
+| State of the environment | Map of 140 x 100 tiles. The state of objects is text | Position, conversation, activity. Stored in one document | SQLite tables of posts, follows and so on |
+| Who chooses the activity | The LLM writes the day's schedule as text | **Random numbers**. Chosen from 3: reading, daydreaming, gardening. A TODO to "let the LLM choose" remains in the code | The LLM chooses by tool calls |
+| Who decides the outcome of an action | The LLM writes the state of objects as text | Rules for movement and conversation are code. Activities have no outcome | Code and the database |
+| Doing nothing | No explicit option | No explicit option | Has `do_nothing` |
+| Social events | Conversation with people nearby, spread of information through memory | Conversation between 2 people. Has invitation, acceptance and refusal | Posts, replies, follows, groups, reports, mutes |
+| Random seed | No mechanism found for specifying it | Calls `Math.random` directly | Depends on `random` and real time |
+| Branching | Possible by copying the save folder | No standard feature found | Copying the database. No standard feature found |
 
-W2に関わる注意が2つある。
+There are 2 cautions that concern W2.
 
-- OASISの`mute`は表に記録されるだけで、投稿を届ける処理では参照されていない（0.2.6と最新のソースを検索して確認）。遮断は自前で「届けない」ところまで作り、試験する必要がある。
-- AI Townの招待は、LLMではなく80%の確率で承諾される。受諾率を性格の表れとして読むことはできない。
+- `mute` in OASIS is only recorded in a table and is not consulted in the processing that delivers posts (confirmed by searching 0.2.6 and the latest source). We need to build blocking ourselves, all the way to "not delivered", and test it.
+- Invitations in AI Town are accepted with a probability of 80%, not by an LLM. The acceptance rate cannot be read as an expression of personality.
 
-## 実測
+## Measurements
 
-4コア、メモリ15GB、GPUなし。LLMは呼んでいない。測定用プログラムと生の結果は [research/w0/bench](../../research/w0/bench/) にある。
+4 cores, 15 GB of memory, no GPU. No LLM is called. The measuring programs and raw results are in [research/w0/bench](../../research/w0/bench/).
 
-### 再現性
+### Reproducibility
 
-| 対象 | 条件 | 結果 |
+| Subject | Condition | Result |
 |---|---|---|
-| AI Town | 25体、60秒分を2回、そのまま | 一致しない |
-| AI Town | 同じ条件で乱数だけ種つきに差し替え | 一致する |
-| OASIS | 30体、3ステップを2回、種は同じ | 時刻を含めると一致しない。時刻を除くと一致する |
-| generative_agents | 既定の入力 | 下記の理由で比較まで進めなかった |
+| AI Town | 25 agents, 60 seconds, run twice as is | Do not match |
+| AI Town | Same conditions with only the random numbers replaced by seeded ones | Match |
+| OASIS | 30 agents, 3 steps, run twice with the same seed | Do not match when times are included. Match when times are excluded |
+| generative_agents | Default input | Did not get as far as a comparison, for the reason below |
 
-AI Townの処理自体は決定的に書かれていて、差は乱数の呼び方だけから生じていた。
+AI Town's processing itself is written deterministically, and the difference arose only from how random numbers are called.
 
-### 規模
+### Scale
 
-| AI Townの人数 | ゲーム内1秒の計算 | 保存する状態 |
+| Agents in AI Town | Computation per second of game time | State stored |
 |---|---|---|
-| 5 | 4.5ミリ秒 | 2 KB |
-| 25 | 34ミリ秒 | 12 KB |
-| 100 | 204ミリ秒 | 41 KB |
-| 300 | 562ミリ秒 | 106 KB |
+| 5 | 4.5 ms | 2 KB |
+| 25 | 34 ms | 12 KB |
+| 100 | 204 ms | 41 KB |
+| 300 | 562 ms | 106 KB |
 
-会話とデータベースを除いた値なので、実際の上限はこれより低い。設計文書は、状態を数十KB以下に保つよう勧めている。
+These values exclude conversation and the database, so the actual limit is lower. The design document recommends keeping the state to a few tens of KB or less.
 
-| OASISの人数 | 1ステップ | 1行動あたり |
+| Agents in OASIS | 1 step | Per action |
 |---|---|---|
-| 10 | 0.30秒 | 30ミリ秒 |
-| 100 | 2.1秒 | 21ミリ秒 |
-| 1,000 | 19.7秒 | 20ミリ秒 |
+| 10 | 0.30 s | 30 ms |
+| 100 | 2.1 s | 21 ms |
+| 1,000 | 19.7 s | 20 ms |
 
-事前に決めた行動だけでも1行動に約20ミリ秒かかる。原因はデータベースではなく、1行動ごとに29個の道具の定義を作り直す処理だった。[論文](https://arxiv.org/html/2411.11581v4)の100万体は、A100を27台使って1ステップ18時間という値である。
+Even with actions decided in advance, 1 action takes about 20 ms. The cause was not the database but processing that rebuilds the definitions of 29 tools for every action. The 1 million agents in the [paper](https://arxiv.org/html/2411.11581v4) is a figure of 18 hours per step using 27 A100s.
 
 generative_agents:
 
-- 同梱の記録（3人、1日）は8,640ステップを超える。各ステップに0.1秒の待ちがあるため、LLMが瞬時に答えても1日に14分以上かかる。
-- その1日で、3人の行動の説明が変わった回数は102、82、71回、別々の会話は8件だった。
-- 記録1日分の保存量は92 MB。
-- LLMの返答を無効な文字列に差し替えると、77回呼び出したあと、**最初の1ステップが終わる前に例外で止まった**。返答が壊れたときに状態を守る仕組みが要る、という教訓になる。
-- 経路探索は1回67ミリ秒（中央値）。
+- The bundled record (3 people, 1 day) is over 8,640 steps. Each step has a wait of 0.1 seconds, so even if the LLM answered instantly, 1 day takes 14 minutes or more.
+- In that 1 day, the descriptions of the 3 people's actions changed 102, 82 and 71 times, and there were 8 separate conversations.
+- Storage for 1 day of the record is 92 MB.
+- When the LLM's replies were replaced with an invalid string, it made 77 calls and then **stopped with an exception before the first step finished**. The lesson is that a mechanism is needed to protect the state when a reply is broken.
+- Pathfinding takes 67 ms per call (median).
 
-### 測れていないこと
+### What we could not measure
 
-- LLMをつないだ通常の運転。費用、待ち時間、選択の質は不明。
-- OASISの推薦のうち、学習済みモデルを使うもの。
-- AI Townをデータベースごと動かした場合の遅延。
-- ConcordiaとAgentSociety 2の実行。以下は資料とソースだけによる。
+- Normal operation with an LLM connected. Cost, latency and quality of choices are unknown.
+- OASIS recommendation methods that use trained models.
+- Latency when AI Town is run together with its database.
+- Running Concordia and AgentSociety 2. What follows is based on documents and source only.
 
-## 追加の候補
+## Further candidates
 
-- **Concordia**: 進行役（Game Master）が環境を担い、参加者が自然文で述べた行動を結果に変える。進行役は通常LLMなので、「事実をLLMの語りだけで決めない」という計画と逆向きになる。社会的な場面の設計例としてW2で見直す。
-- **AgentSociety 2**: 環境を道具つきの部品として書き、再生用の記録も残す。更新が活発で、W2以降の比較対象になる。既定の経路はLLMにコードを書かせて環境を操作する方式で、W1には重い。
-- **[PettingZoo](https://github.com/Farama-Foundation/PettingZoo/)**（MIT、1.28.0）: 環境そのものではなく、複数の参加者が順に行動する環境の共通の呼び方。後から変換層を足せるので、今は依存しない。
+- **Concordia**: a Game Master plays the environment and turns actions that participants state in natural language into outcomes. The Game Master is normally an LLM, which runs opposite to the plan's "do not decide facts by the LLM's narrative alone". We look at it again in W2 as a design example for social situations.
+- **AgentSociety 2**: environments are written as components with tools, and it also keeps records for replay. It is actively updated and is a comparison target from W2 on. Its default path has an LLM write code to operate the environment, which is heavy for W1.
+- **[PettingZoo](https://github.com/Farama-Foundation/PettingZoo/)** (MIT, 1.28.0): not an environment itself but a common way to call environments where several participants act in turn. A conversion layer can be added later, so we do not depend on it now.
 
-## 選択の測り方に関わる先行研究
+## Prior work on how to measure choices
 
-どちらもプレプリントで、使われたモデルも現在の最新ではない。W1では自分たちのモデルで測り直す。
+Both are preprints, and the models used are not the latest today. In W1 we measure again with our own models.
 
-- LLMの選択は並び順に左右され、その向きは選択肢の質やモデルで変わる。並びを無作為にするだけでは影響は消えない（[Fragile Preferences](https://arxiv.org/html/2506.14092v2)）。
-- 模擬の買い物では、先に見た商品への偏りが、+88.8ポイントから-35.4ポイントまでモデルによって異なった。短い宣伝文でも多くのモデルで10〜60ポイント動いた（[ABxLab](https://arxiv.org/html/2509.25609v2)）。
+- LLM choices are affected by order, and the direction changes with the quality of the options and the model. Randomizing the order alone does not remove the effect ([Fragile Preferences](https://arxiv.org/html/2506.14092v2)).
+- In simulated shopping, the bias toward the product seen first ranged from +88.8 points to -35.4 points depending on the model. Even a short promotional sentence moved many models by 10-60 points ([ABxLab](https://arxiv.org/html/2509.25609v2)).
 
-「性格による好み」と読む前に、位置と説明文の影響を分ける必要がある。
+Before reading something as "a preference due to personality", the effects of position and description must be separated.

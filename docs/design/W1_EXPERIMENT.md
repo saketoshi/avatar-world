@@ -1,83 +1,83 @@
-# W1: 選択の実験の設計案（draft-0）
+# W1: design draft for the choice experiment (draft-0)
 
-2026-12-26。[環境の設計](W1_ENVIRONMENT.md)をGenomeの比較に使うときの条件をまとめる。群の定義と事前登録はGenomeの実験計画が正本で、本書はWorld側が守ることだけを扱う。
+2026-12-26. Sets out the conditions for using the [environment design](W1_ENVIRONMENT.md) in Genome's comparison. Genome's experiment plan is the authority on group definitions and preregistration; this document covers only what World must keep to.
 
-## 1. 答えたい問い
+## 1. The question to answer
 
-性格の設定が違うと、同じ機会の中で選ぶものが変わるか。その差は、並び順、説明文、壊れた返答、得点を狙う作戦では説明できないか。
+When the personality settings differ, does what is chosen from the same opportunities change? Can the difference be explained by order, descriptions, broken replies, or a strategy of aiming for points?
 
-## 2. 比べる相手
+## 2. What we compare with
 
-LLMを使わない個体を先に動かす。測り方そのものの欠陥を見つけるためである。
+Individuals that do not use an LLM are run first, in order to find flaws in the measuring method itself.
 
-| 個体 | 選び方 | 見つけたい欠陥 |
+| Individual | How it chooses | Flaw we want to find |
 |---|---|---|
-| 無作為 | 6つから等確率 | 偏りのない集計で、差が出てしまわないか |
-| 先頭固定 | いつも1番目 | 並び順の偏りを好みと読み違えないか |
-| 長文好み | 説明が最も長いもの | 説明文の偏りを好みと読み違えないか |
-| 合成の好み | 決めた確率で種類を選ぶ | 本当に差があるときに検出できるか |
-| 半壊 | 3割の返答が不正 | 失敗を「休み」に数えていないか |
+| Random | Equal probability among the 6 | Does an analysis that should show no bias show a difference? |
+| Always first | Always position 1 | Do we misread order bias as preference? |
+| Prefers long text | The one with the longest description | Do we misread description bias as preference? |
+| Synthetic preference | Chooses kinds with set probabilities | Can we detect a difference when there really is one? |
+| Half broken | 30% of replies are invalid | Are failures being counted as "rest"? |
 
-そのあとにGenomeの比較の群（B0からG2まで）を入れる。先頭固定と長文好みで「種類の好みあり」と出た集計は、LLMの実験に使わない。
+After that, Genome's comparison groups (B0 to G2) are added. An analysis that reports "there is a preference for a kind" for "always first" or "prefers long text" is not used in the LLM experiment.
 
-## 3. 進め方
+## 3. Procedure
 
-1. 小さな試行: 3日（24枠）を1回とし、ばらつき、失敗率、費用を見る。
-2. 目標とする差、必要な個体数、除外の条件を決めて、Genome側で事前登録する。
-3. 本番: 試行に使わなかった記事、盤、部屋で行う。
+1. Small trial: 3 days (24 slots) is one run; look at the variation, failure rate and cost.
+2. Decide the target difference, the number of individuals needed and the exclusion conditions, and preregister them on the Genome side.
+3. Main run: use articles, boards and rooms that were not used in the trial.
 
-日数は3の倍数にする。24枠ごとに、6行の並びをちょうど4周できる。
+The number of days is a multiple of 3. Every 24 slots go through exactly 4 cycles of the 6-row order.
 
-1体の中の24回の選択は互いに独立ではない。検定では、選択の回数ではなく、個体の数を標本の大きさとする。
+The 24 choices within one individual are not independent of each other. In tests, the sample size is the number of individuals, not the number of choices.
 
-## 4. 測るもの
+## 4. What we measure
 
-| 指標 | 計算 | 注意 |
+| Metric | Calculation | Note |
 |---|---|---|
-| 選択の割合 | 有効な選択のうち、各種類の割合 | 失敗は分母から除き、失敗率を必ず並べて示す |
-| 位置の影響 | 位置ごとに選ばれた割合 | 種類の好みより先に見る |
-| また選ぶ | 前に選んだ中身が再び出たとき、選んだ割合 | 出ただけの回と分ける |
-| 続ける | 途中でやめなかった割合、進んだ量 | パズルの負けは「やめた」に入れない |
-| 幅広さ | 選んだ種類のばらつき | 無作為の個体と比べる |
-| 変化 | 前半と後半の割合の差 | 出来事のない対照群と比べる |
-| 費用 | 呼び出しの回数、語数、失敗 | 個体ごとに示す |
-| 規則違反 | 拒否された行動、上限への到達 | 種類ごとに示す |
+| Share of choices | Share of each kind among valid choices | Exclude failures from the denominator, and always show the failure rate alongside |
+| Effect of position | Share chosen at each position | Look at this before preference for kinds |
+| Choosing again | Share chosen when content chosen before appears again | Separate from occasions when it merely appeared |
+| Continuing | Share that did not stop partway, and amount of progress | Losing a puzzle is not counted as "stopped" |
+| Breadth | Spread of the kinds chosen | Compare with the random individual |
+| Change | Difference in shares between the first and second half | Compare with the control group that has no events |
+| Cost | Number of calls, number of tokens, failures | Show per individual |
+| Rule violations | Rejected actions, limits reached | Show by kind |
 
-本人の「楽しかった」という文章は、行動の指標と合算しない。
+The individual's own text saying "it was fun" is not combined with behavioral metrics.
 
-## 5. 好みと作戦を分ける
+## 5. Separating preference from strategy
 
-得点があると、好きだからではなく、勝つために選ぶことがある。
+When there are points, something may be chosen in order to win rather than because it is liked.
 
-- 活動をまたぐ合計点を作らない。見せない。
-- パズルの得点を見せる条件と見せない条件を無作為に割り当て、選ぶ割合が変わるかを見る。
-- 選ばせずに割り当てた活動のあと、自由に選べる枠を置き、同じ種類を選ぶかを見る。
-- 成績と、次にまた選んだかを、別々に報告する。
+- Do not create a total score across activities, and do not show one.
+- Randomly assign conditions that show and do not show the puzzle score, and see whether the share of choices changes.
+- After an activity that was assigned rather than chosen, place a slot with free choice, and see whether the same kind is chosen.
+- Report performance and whether it was chosen again separately.
 
-それでも、選択が「好み」だと証明されるわけではない。報告では「この条件で多く選んだ」と書く。
+Even so, this does not prove that a choice is a "preference". Reports say "chosen often under these conditions".
 
-## 6. 漏れを防ぐ
+## 6. Preventing leaks
 
-- 選択肢の説明に、性格を表す語や、その種類が誰に向くかを書かない。
-- 個体に渡す文に、実験の目的、群、仮説を書かない。
-- 記録を採点する人とモデルには、性格と群を伏せる。
-- 説明文を書いた人とは別の人が、種類を当てられる以上の手がかりがないかを見る。
+- Descriptions of options contain no words that express personality and do not say whom the kind suits.
+- Text given to the individual does not mention the purpose of the experiment, the group or the hypotheses.
+- People and models that score the records are not told the personality or the group.
+- Someone other than the author of the descriptions checks that they contain no clue beyond what identifies the kind.
 
-## 7. 途中で止める条件
+## 7. Conditions for stopping partway
 
-- 再実行の結果が一致しない。
-- 失敗率が、試行のあとに決めた上限を超える。
-- Worldの外への通信や、許可されていない行動が1件でも起きる。
-- 費用が、事前に決めた上限に達する。
+- The results of a rerun do not match.
+- The failure rate exceeds the limit set after the trial.
+- There is even one case of communication outside World or of an action that was not permitted.
+- The cost reaches the limit set in advance.
 
-## 8. W3への準備
+## 8. Preparing for W3
 
-同じ個体を分岐させる実験では、次の3群を最初から用意する。
+In experiments that branch the same individual, these 3 groups are prepared from the start.
 
-| 群 | 環境 |
+| Group | Environment |
 |---|---|
-| 経験あり | 割り当てた活動が起きる |
-| 別の経験 | 同じ回数で中身だけが違う |
-| 出来事なし | 時間だけが進む |
+| With experience | The assigned activity takes place |
+| Different experience | The same number of times, with only the content different |
+| No events | Only time passes |
 
-割り当ては`assignment`の乱数で決め、個体の希望では変えない。集団に傾向が現れても、選択肢の設計がそうさせただけではないかを先に調べ、すぐには「文化」と呼ばない。
+Assignment is decided by the `assignment` random stream and is not changed by the individual's wishes. If a tendency appears in the group, first check whether the design of the options merely made it so, and do not call it "culture" right away.
