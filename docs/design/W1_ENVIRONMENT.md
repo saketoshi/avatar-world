@@ -99,7 +99,7 @@ Worldは、相手がどの実験群かも、どんな性格かも知らない。
 
 個体が書いた文章は、`payload.agent_text`に`provenance: "agent_text"`を付けて入れる。「宝を見つけた」と書いても、`found`には何も加わらない。
 
-`slot_closed`には全員分の終わり方が入る。`end_reason`は`completed`、`left`、`time_up`、`game_over`、`no_op`、`invalid`、`no_response`、`limit`のどれか。
+`slot_closed`には全員分の終わり方が入る。`end_reason`は`completed`、`left`、`time_up`、`game_over`、`no_op`、`invalid`、`no_response`、`limit`のどれか。1枠の20手を使い切ったときは`time_up`とし、`limit`は体数、日数、費用など実行全体の上限で打ち切られたときだけに使う。
 
 ## 7. 乱数、再実行、分岐
 
@@ -145,11 +145,13 @@ LLMの呼び出しは、1体1日あたり最大で168回になる（8枠 ×（�
 | 活動を始めたあとの`invalid`、`no_response` | `failed` |
 | 選ぶ前の`invalid`、`no_response` | `outcome`を作らない。Runtimeが実験の記録に失敗として残す |
 
+選択肢の`duration`は、Worldの中では分、Genomeへ渡すときは`sim_time`と同じく60倍して秒にする。`facts`の中の時間は、項目名に単位を付ける（`minutes_used`など）。
+
 元の`end_reason`は`facts`に入れる。こちらから出した4つの要望（`left`の追加など）は、Genomeの案（[PR 1](https://github.com/saketoshi/avatar-genome/pull/1)）に反映済み。
 
 ### Protocol
 
-[結果の記録の案](https://github.com/saketoshi/avatar-protocol/pull/1)は`slot_closed`から作れる。`outcome`は、`completed`、`time_up`、`game_over`を`completed`に、`left`を`left`に、`invalid`、`no_response`、`limit`を`failed`に写す。`no_op`では記録を出さない。時刻は`time.clock`を`simulated`とし、Genomeと同じく世界の開始からの秒数を入れる。`receiptId`は`run_id`と`seq`の組から作り、再実行では同じ値、別の実行や分岐では違う値にする。どちらもProtocol側の案（`61e5bef`）に反映済み。
+[結果の記録の案](https://github.com/saketoshi/avatar-protocol/pull/1)は`slot_closed`から作れる。`outcome`は、`completed`、`time_up`、`game_over`を`completed`に、`left`を`left`に、`limit`を`canceled`に、活動を始めたあとの`invalid`と`no_response`を`failed`に写す。`limit`は外からの打ち切りで、個体や活動の失敗ではない。`no_op`と、選ぶ前の`invalid`、`no_response`では記録を出さない。時刻は`time.clock`を`simulated`とし、Genomeと同じく世界の開始からの秒数を入れる。`receiptId`は`run_id`と`seq`の組から作り、再実行では同じ値、別の実行や分岐では違う値にする。どちらもProtocol側の案（`61e5bef`）に反映済み。
 
 ### Runtime
 
