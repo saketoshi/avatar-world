@@ -1,5 +1,5 @@
-// AI Townの Game を Convex なしで動かし、時間処理だけを測る。
-// LLMは呼ばず、agentDoSomething の「行き先を選ぶ」「活動を選ぶ」結果を模擬入力で返す。
+// Runs AI Town's Game without Convex and measures only the time handling.
+// No LLM is called; simulated input returns the "choose destination" and "choose activity" results of agentDoSomething.
 import { Game } from '@town/convex/aiTown/game';
 import * as map from '@town/data/gentle';
 import { createHash } from 'node:crypto';
@@ -54,7 +54,7 @@ function run(agents: number, simSeconds: number, seed: number | null) {
             ? { destination: { x: 1 + Math.floor(pick() * (map.mapwidth - 2)), y: 1 + Math.floor(pick() * (map.mapheight - 2)) } }
             : { activity: { description: 'reading', emoji: '', until: now + 60000 } }),
         } as any);
-      } catch { /* 行き先が塞がっている場合など */ }
+      } catch { /* for example, when the destination is blocked */ }
     }
   }
   const ms = performance.now() - t0;

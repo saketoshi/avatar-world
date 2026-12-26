@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/saketoshi/avatar-world/schemas/draft/world.draft-0.schema.json",
-  "title": "Avatar World draft-0（設計案、未確定）",
+  "title": "Avatar World draft-0 (design draft, not final)",
   "oneOf": [
     {
       "$ref": "#/$defs/catalog"
@@ -60,7 +60,7 @@
         },
         "test_only": {
           "type": "boolean",
-          "description": "trueのものは主実験の選択肢に出さない"
+          "description": "Items where this is true are not offered as options in the main experiment"
         }
       },
       "required": [
@@ -236,7 +236,7 @@
         "cost"
       ],
       "additionalProperties": false,
-      "description": "position と item_id は記録用で、個体には渡さない"
+      "description": "position and item_id are for the record and are not passed to the individual"
     },
     "world_event": {
       "type": "object",
@@ -666,7 +666,7 @@
                   },
                   "facts": {
                     "type": "object",
-                    "description": "Worldが確かめた事実だけ。個体の文章は入れない",
+                    "description": "Only facts World has verified. Text by the individual is not included",
                     "additionalProperties": {
                       "type": [
                         "integer",
@@ -734,7 +734,7 @@
                   },
                   "facts": {
                     "type": "object",
-                    "description": "Worldが確かめた事実だけ。個体の文章は入れない",
+                    "description": "Only facts World has verified. Text by the individual is not included",
                     "additionalProperties": {
                       "type": [
                         "integer",

@@ -1,6 +1,6 @@
-"""generative_agents を改変せず、外部LLMを数えるだけの偽物に差し替えて動かす。
-応答は常に無効な文字列なので、呼び出し数は「失敗時の再試行込み」の構造上の値で、通常運転の値ではない。
-使い方: python generative_agents_bench.py <reverie/backend_server のパス> <base名> <step数>"""
+"""Runs generative_agents unmodified, with the external LLM replaced by a fake that only counts calls.
+The reply is always an invalid string, so the call count is the structural value "including retries on failure", not that of normal operation.
+Usage: python generative_agents_bench.py <path to reverie/backend_server> <base name> <number of steps>"""
 import collections, contextlib, io, json, os, random, sys, time, types
 root, base, steps = os.path.abspath(sys.argv[1]), sys.argv[2], int(sys.argv[3])
 calls = collections.Counter(); chars = collections.Counter()
@@ -49,6 +49,6 @@ for s in range(steps):
         err = f"{type(e).__name__}: {str(e)[:150]}"; break
     now += datetime.timedelta(seconds=10); done += 1
     if done % 360 == 0: marks.append((done, round(time.perf_counter() - t0, 1), sum(calls.values())))
-    if time.perf_counter() - t0 > 60: err = "60秒で打ち切り"; break
+    if time.perf_counter() - t0 > 60: err = "cut off at 60 seconds"; break
 print(json.dumps(dict(base=base, personas=len(ps), maze_load_s=round(load, 2), tiles=[maze.maze_width, maze.maze_height], path_find_ms_median=round(sorted(pt)[10] * 1000, 1), path_find_ms_max=round(max(pt) * 1000, 1), steps=done, sim_end=str(now),
     wall_s=round(time.perf_counter() - t0, 2), calls=calls, prompt_chars=chars["prompt"], hourly_marks=marks, stopped=err), ensure_ascii=False))

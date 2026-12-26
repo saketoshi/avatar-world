@@ -1,5 +1,5 @@
-"""OASIS 0.2.6 をLLMなし（ManualActionのみ、reddit推薦）で動かす。
-torch系は入れず、reddit推薦では使わない部分だけスタブにする。"""
+"""Runs OASIS 0.2.6 without an LLM (ManualAction only, reddit recommendation).
+The torch family is not installed; only the parts that reddit recommendation does not use are stubbed."""
 import asyncio, hashlib, json, os, random, sqlite3, sys, time, types, tempfile
 from unittest.mock import MagicMock
 for m in ("torch", "torch.nn", "torch.nn.functional", "sentence_transformers", "transformers",
@@ -19,7 +19,7 @@ def digest(db, with_time):
     c = sqlite3.connect(db); rows = []
     for t in ("user", "post", "comment", "follow", "trace"):
         cols = [r[1] for r in c.execute(f"pragma table_info({t})")]
-        keep = [x for x in cols if with_time or x not in ("created_at", "info")]  # infoには投稿時刻の写しが入る
+        keep = [x for x in cols if with_time or x not in ("created_at", "info")]  # info holds a copy of the post time
         rows.append(c.execute(f"select {','.join(keep)} from {t}").fetchall())
     n = c.execute("select count(*) from trace").fetchone()[0]
     span = c.execute("select min(created_at), max(created_at) from trace").fetchone()
@@ -58,7 +58,7 @@ async def run(n, steps, seed=0):
                 trace_rows=k, trace_time_span=span, hash_with_time=ht, hash_without_time=hn)
 
 async def main():
-    """引数: scale <人数> <ステップ数> | repeat"""
+    """Arguments: scale <agents> <steps> | repeat"""
     if sys.argv[1] == "scale":
         n, k = int(sys.argv[2]), int(sys.argv[3])
         print(json.dumps({"test": "scale", **await run(n, k)}), file=OUT)
